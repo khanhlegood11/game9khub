@@ -37,7 +37,7 @@ button:focus-visible{outline:3px solid #ffe27a;outline-offset:3px}
 #hands button path{stroke:#15162b;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 #hands button.held{border-color:#ffd76a;background:#ffd76a40;box-shadow:0 0 0 4px #ffd76a55}
 #hands button.pop svg{animation:bump .25s}
-#card{position:absolute;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));background:#1c1f52f2;border:2px solid #ffffff2b;border-radius:22px;padding:16px 16px 18px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;animation:rise .4s both;z-index:3}
+#card{position:relative;width:100%;flex:none;background:#1c1f52f2;border:2px solid #ffffff2b;border-radius:22px;padding:16px 16px 18px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;animation:rise .4s both}
 #card h1{font-size:clamp(1.35rem,6vw,1.8rem);line-height:1.15}
 .from{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:#ffd76a}
 .story{font-size:1.02rem;font-weight:600;line-height:1.45;max-width:30em;-webkit-user-select:text;user-select:text}
@@ -47,11 +47,14 @@ button:focus-visible{outline:3px solid #ffe27a;outline-offset:3px}
 .quiet{min-height:44px;border:0;background:none;color:#cfd3ff;text-decoration:underline;text-underline-offset:4px;font-weight:600;font-size:.95rem}
 #ask{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:20px;z-index:9}
 #ask .box{background:#23265a;border:2px solid #ffffff2b;border-radius:20px;padding:22px;max-width:340px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
-#vModal{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:20px;z-index:9}
-#vModal .card{background:#23265a;border:2px solid #ffffff2b;border-radius:20px;padding:18px;width:min(720px,100%);display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
-#vModalTitle{font-weight:800}
-#vModalMount{width:100%}
-#vModalMount iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000;display:block}
+/* video đoạn năm chiếc bánh ngay dưới hai giỏ (chủ dự án 2/1/2027): mở ngay tại chỗ, không hộp phủ, mọi kích thước màn hình */
+#videos{display:flex;flex-direction:column;gap:6px;width:100%;flex:none}
+#vTitle{font-size:1rem;text-align:center;text-shadow:0 2px 0 #0005;margin:0;flex:none}
+#vFacade{display:grid;place-items:center;width:100%;height:48px;border:0;border-radius:12px;background:radial-gradient(circle at 50% 35%,#3a3f8f,#191b45 70%);color:#fff}
+#vFacade .disc{width:36px;height:36px;border-radius:50%;background:#000b;display:grid;place-items:center;font-size:.95rem;padding-left:4px;box-shadow:0 6px 18px #0009}
+#vMount{flex:none}
+#vMount iframe{width:min(100%,40dvh);margin-inline:auto;aspect-ratio:16/9;border:0;border-radius:14px;background:#000;display:block}
+#vClose{align-self:flex-end;flex:none}
 #fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:6}
 #fx i{position:absolute;width:9px;height:9px;border-radius:2px;animation:burst .8s ease-out forwards}
 #fx svg{position:absolute;left:0;top:0;width:34px;height:24px;overflow:visible;transition:transform .32s cubic-bezier(.3,.7,.4,1)}
@@ -66,13 +69,14 @@ button:focus-visible{outline:3px solid #ffe27a;outline-offset:3px}
 @keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(300deg);opacity:0}}
 @keyframes float{to{transform:translateY(-46px);opacity:0}}
 @media (min-aspect-ratio:1/1){
-  main{max-width:980px;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);grid-template-rows:auto auto minmax(0,1fr) auto;column-gap:24px}
+  main{max-width:980px;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);grid-template-rows:auto auto minmax(0,1fr) auto auto;column-gap:24px}
   .bar{grid-column:1/-1}
   #dots{grid-column:2;justify-self:center}
-  #stage{grid-column:1;grid-row:2/5;height:100%}
+  #stage{grid-column:1;grid-row:2/6;height:100%}
   #stage svg{width:min(100%,calc((100dvh - 84px)*300/372))}
   #tip{grid-column:2;grid-row:3;align-self:end}
   #hands{grid-column:2;grid-row:4}
-  #card{left:auto;right:12px;width:min(340px,40%);bottom:auto;top:70px}
+  #videos{grid-column:2;grid-row:5}
+  #card{position:absolute;left:auto;right:12px;width:min(340px,40%);bottom:auto;top:70px}
 }
 @media (prefers-reduced-motion:reduce){*,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}#fx{display:none}}

@@ -81,10 +81,13 @@ test('the page: the SDK first, nothing from outside but the tapped video, on the
 test('the loaves video: one tap in the game loads the segment at 36:56, and nothing before', () => {
     const html = read(DIR + 'index.html'), js = read(DIR + 'game.js'), css = read(DIR + 'game.css');
     assert.doesNotMatch(html, /youtube/i, 'the static page calls no outside video');
-    assert.match(html, /id="watch"/);
-    assert.match(html, /id="vModal"/);
+    assert.match(html, /id="videos"/);
+    assert.match(html, /id="vMount"/);
+    assert.doesNotMatch(html, /vModal|id="watch"/, 'no popup and no bar button: the preview sits under the baskets, inline');
     assert.match(js, /createElement\('iframe'\)/, 'the frame is built only by the tap handler');
     assert.match(js, /youtube-nocookie\.com\/embed\//);
     assert.match(js, /VSTART = 2216/);
-    assert.match(css, /#vModal\{/);
+    assert.match(js, /function startWave\(w, resume\) \{\s*vStop\(\);/, 'starting a round stops the preview at once');
+    assert.doesNotMatch(css, /#vModal/, 'no popup styles');
+    assert.match(css, /#videos\{display:flex/, 'the preview strip shows at every size');
 });
