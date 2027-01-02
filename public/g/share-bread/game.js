@@ -26,34 +26,38 @@
     function paintSound() { $('sound').textContent = muted ? '🔇' : '🔊'; $('sound').setAttribute('aria-label', T('Âm thanh', 'Sound')); $('sound').setAttribute('aria-pressed', String(!muted)); }
     $('sound').onclick = function () { muted = !muted; try { localStorage.setItem('bread-muted', muted ? '1' : '0'); } catch (e) { /* bỏ qua */ } paintSound(); };
 
-    /* ---------- video đoạn năm chiếc bánh (chủ dự án 2/1/2027): khung ngoài chỉ tải sau khi bấm nút play,
-       như cột video trong game Kính Màu; đang chia dở thì tạm dừng đợt chờ và không tính thời gian này vào điểm sớm */
-    var VID = 'fMBshA8CVyc', VSTART = 2216, vOpenedAt = 0;
-    function vOpen() {
-        $('vModalTitle').textContent = T('Năm chiếc bánh, hai con cá · 36:56', 'Five loaves and two fish · 36:56');
+    /* ---------- video đoạn năm chiếc bánh ngay dưới hai giỏ (chủ dự án 2/1/2027): khung ngoài chỉ tải sau khi bấm
+       nút phát, mở ngay tại chỗ không hộp phủ; đang chia dở thì tạm dừng đợt chờ và không tính thời gian này vào điểm sớm */
+    var VID = 'fMBshA8CVyc', VSTART = 2216, vOpenedAt = 0, vPlaying = false;
+    function vFacade() {
+        $('vMount').innerHTML = '<button type="button" id="vFacade" aria-label="' + T('Xem video', 'Watch the video') + '"><span class="disc">▶</span></button>';
+        $('vFacade').onclick = vLoad;
+    }
+    function vLoad() {
+        if (vPlaying) return;
+        vPlaying = true;
         var f = document.createElement('iframe');
         f.src = 'https://www.youtube-nocookie.com/embed/' + VID + '?autoplay=1&playsinline=1&rel=0&start=' + VSTART;
         f.title = T('Video năm chiếc bánh', 'Five loaves video');
         f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
         f.allowFullscreen = true;
         f.referrerPolicy = 'strict-origin-when-cross-origin';
-        var m = $('vModalMount'); m.textContent = ''; m.appendChild(f);
+        var m = $('vMount'); m.textContent = ''; m.appendChild(f);
+        $('vClose').hidden = false;
         if (inRound) { clearInterval(spawner); vOpenedAt = performance.now(); }
-        $('vModal').hidden = false;
-        $('vModalClose').focus();
     }
-    function vClose() {
-        $('vModalMount').textContent = '';
-        $('vModal').hidden = true;
+    function vStop() {
+        if (!vPlaying) return;
+        vPlaying = false;
+        vFacade();
+        $('vClose').hidden = true;
         if (inRound && vOpenedAt) {
             var dt = performance.now() - vOpenedAt; vOpenedAt = 0;
             groups.forEach(function (g) { if (g.want) g.at += dt; });
             spawner = setInterval(spawn, C.pace(wave).every);
         }
-        $('watch').focus();
     }
-    $('watch').onclick = vOpen;
-    $('vModalClose').onclick = vClose;
+    $('vClose').onclick = vStop;
 
     /* ---------- cảnh ---------- */
     function askBubble(t, w) {
@@ -148,6 +152,7 @@
         kept.now = { w: wave, n: served, s: score }; save();
     }
     function startWave(w, resume) {
+        vStop(); // vào lượt chia là dừng video preview ngay (chủ dự án 2/1/2027)
         wave = w; served = resume ? resume.n : 0; score = resume ? resume.s : 0; left = C.GROUPS - served; held = 'b';
         card.hidden = true; hands.hidden = false; fedBox.hidden = false; dots.hidden = false; $('back').hidden = false;
         build(); paintHands(); paintFed(); paintDots();
@@ -187,6 +192,7 @@
 
     /* ---------- thẻ lời kể ---------- */
     function show(head, story, points, button, then, from) {
+        vStop();
         card.hidden = false;
         $('from').textContent = from || T('Theo sách Tin Mừng', 'As the Gospels tell');
         $('head').textContent = head; $('story').textContent = story; $('points').textContent = points; $('points').hidden = !points;
@@ -216,7 +222,8 @@
 
     document.title = T('Năm Chiếc Bánh Hai Con Cá', 'Five Loaves and Two Fish');
     paintSound();
-    $('watch').setAttribute('aria-label', T('Xem video đoạn năm chiếc bánh', 'Watch the five loaves video'));
-    $('vModalClose').textContent = T('Đóng', 'Close');
+    $('vTitle').textContent = T('Nghe kể đoạn năm chiếc bánh', 'Hear the five loaves told');
+    $('vClose').textContent = T('Đóng', 'Close');
+    vFacade();
     window.G9K.load({ progress: C.reached, show: C.label, round: ['now'] }).then(function (o) { kept = C.clean(o); home(); window.G9K.ready(); });
 })();
