@@ -65,13 +65,26 @@ test('a save is checked before use, and says what "Đang chơi dở" may show', 
     assert.deepEqual(C.label({ done: 2, best: { 0: 900 }, now: { w: 1, n: 4, s: 350 } }), { level: 2, score: 900, done: false });
 });
 
-test('the page: the SDK first, nothing from outside, on the arcade shelf, an address without a word of a religion', () => {
+test('the page: the SDK first, nothing from outside but the tapped video, on the arcade shelf, an address without a word of a religion', () => {
     const html = read(DIR + 'index.html'), all = ['index.html', 'game.js', 'core.js', 'art.js', 'text.js', 'game.css'].map((f) => read(DIR + f)).join('\n');
     assert.match(html, /<script src="\.\.\/g9k\.js"><\/script>\s*<script src="\.\.\/shell\.js">/);
-    assert.doesNotMatch(all, /https?:\/\/(?!www\.w3\.org\/2000\/svg)|fetch\(|XMLHttpRequest|WebSocket|<img|url\(/);
+    // Owner, 2/1/2027: the one outside address allowed is the no-cookie embed the play button creates in
+    // game.js, the same narrow exception as the glass-story panel; the static page still names none.
+    assert.doesNotMatch(all, /https?:\/\/(?!www\.w3\.org\/2000\/svg|www\.youtube-nocookie\.com\/embed\/)|fetch\(|XMLHttpRequest|WebSocket|<img|url\(/);
     const game = ownGames.find((g) => g.id === 'g9k-share-bread');
     assert.equal(game?.title, 'Năm Chiếc Bánh Hai Con Cá');
     assert.equal(game?.category, 'arcade');
     assert.doesNotMatch(`${game?.url} ${game?.image} ${game?.id}`, /jesus|christ|bible|gospel|church|easter|holy|god|loaves|miracle/i);
     assert.match(read('docs/quy-tac/02-noi-dung-an-toan.md'), /được làm \*\*hai\*\* game tự làm[^|]*Năm Chiếc Bánh Hai Con Cá/);
+});
+
+test('the loaves video: one tap in the game loads the segment at 36:56, and nothing before', () => {
+    const html = read(DIR + 'index.html'), js = read(DIR + 'game.js'), css = read(DIR + 'game.css');
+    assert.doesNotMatch(html, /youtube/i, 'the static page calls no outside video');
+    assert.match(html, /id="watch"/);
+    assert.match(html, /id="vModal"/);
+    assert.match(js, /createElement\('iframe'\)/, 'the frame is built only by the tap handler');
+    assert.match(js, /youtube-nocookie\.com\/embed\//);
+    assert.match(js, /VSTART = 2216/);
+    assert.match(css, /#vModal\{/);
 });

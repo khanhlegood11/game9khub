@@ -46,6 +46,7 @@ Cùng phong cách kính màu với 9 Ô Kính Nhiệm Màu (chủ dự án đã 
 - Migration `20270314090000_own_game_share_bread` (một dòng `GameCuration`). Đã chạy lại toàn bộ migration và test SQL trên Postgres tạm. **Chưa đẩy lên Supabase.**
 - `tests/player/share-bread.test.ts`.
 - Chromium giả lập 390×844, 360×640 và 900×600: chơi trọn mười đợt và phần thu giỏ, đưa sai món không được nhận, không lỗi.
+- Video preview (chủ dự án 2/1/2027, chọn cả hai chỗ, chỉ đoạn bánh): nút ▶ ở thanh trên cùng trong game và thẻ video ở cột phải trang chơi cùng mở đoạn năm chiếc bánh (mốc 36:56 của video `fMBshA8CVyc`) trong hộp xem ngay; khung ngoài chỉ tải sau khi bấm, là ngoại lệ tên miền hẹp như game Kính Màu (`tests/player/share-bread.test.ts`, `src/components/play/game-video-card.tsx`). Đang chia dở mà mở video thì đợt chờ tạm dừng và thời gian xem không tính vào điểm sớm.
 - **Chưa thử:** iPhone và Android thật, Safari. Tên game 12 ngôn ngữ do AI dịch, chưa có người bản ngữ đọc. Trong game chỉ có tiếng Việt và tiếng Anh.
 
 ## 6. Còn mở

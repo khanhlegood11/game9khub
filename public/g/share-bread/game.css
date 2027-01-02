@@ -47,6 +47,11 @@ button:focus-visible{outline:3px solid #ffe27a;outline-offset:3px}
 .quiet{min-height:44px;border:0;background:none;color:#cfd3ff;text-decoration:underline;text-underline-offset:4px;font-weight:600;font-size:.95rem}
 #ask{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:20px;z-index:9}
 #ask .box{background:#23265a;border:2px solid #ffffff2b;border-radius:20px;padding:22px;max-width:340px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+#vModal{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:20px;z-index:9}
+#vModal .card{background:#23265a;border:2px solid #ffffff2b;border-radius:20px;padding:18px;width:min(720px,100%);display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+#vModalTitle{font-weight:800}
+#vModalMount{width:100%}
+#vModalMount iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000;display:block}
 #fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:6}
 #fx i{position:absolute;width:9px;height:9px;border-radius:2px;animation:burst .8s ease-out forwards}
 #fx svg{position:absolute;left:0;top:0;width:34px;height:24px;overflow:visible;transition:transform .32s cubic-bezier(.3,.7,.4,1)}

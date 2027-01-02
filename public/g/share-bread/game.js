@@ -26,6 +26,35 @@
     function paintSound() { $('sound').textContent = muted ? '🔇' : '🔊'; $('sound').setAttribute('aria-label', T('Âm thanh', 'Sound')); $('sound').setAttribute('aria-pressed', String(!muted)); }
     $('sound').onclick = function () { muted = !muted; try { localStorage.setItem('bread-muted', muted ? '1' : '0'); } catch (e) { /* bỏ qua */ } paintSound(); };
 
+    /* ---------- video đoạn năm chiếc bánh (chủ dự án 2/1/2027): khung ngoài chỉ tải sau khi bấm nút play,
+       như cột video trong game Kính Màu; đang chia dở thì tạm dừng đợt chờ và không tính thời gian này vào điểm sớm */
+    var VID = 'fMBshA8CVyc', VSTART = 2216, vOpenedAt = 0;
+    function vOpen() {
+        $('vModalTitle').textContent = T('Năm chiếc bánh, hai con cá · 36:56', 'Five loaves and two fish · 36:56');
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + VID + '?autoplay=1&playsinline=1&rel=0&start=' + VSTART;
+        f.title = T('Video năm chiếc bánh', 'Five loaves video');
+        f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+        f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        var m = $('vModalMount'); m.textContent = ''; m.appendChild(f);
+        if (inRound) { clearInterval(spawner); vOpenedAt = performance.now(); }
+        $('vModal').hidden = false;
+        $('vModalClose').focus();
+    }
+    function vClose() {
+        $('vModalMount').textContent = '';
+        $('vModal').hidden = true;
+        if (inRound && vOpenedAt) {
+            var dt = performance.now() - vOpenedAt; vOpenedAt = 0;
+            groups.forEach(function (g) { if (g.want) g.at += dt; });
+            spawner = setInterval(spawn, C.pace(wave).every);
+        }
+        $('watch').focus();
+    }
+    $('watch').onclick = vOpen;
+    $('vModalClose').onclick = vClose;
+
     /* ---------- cảnh ---------- */
     function askBubble(t, w) {
         var two = w.b && w.f, bw = two ? 64 : 38, y = t.y - 56 * t.s, out = '<g class="ask"><rect x="' + (t.x - bw / 2) + '" y="' + (y - 14) + '" width="' + bw + '" height="28" rx="14"/>';
@@ -187,5 +216,7 @@
 
     document.title = T('Năm Chiếc Bánh Hai Con Cá', 'Five Loaves and Two Fish');
     paintSound();
+    $('watch').setAttribute('aria-label', T('Xem video đoạn năm chiếc bánh', 'Watch the five loaves video'));
+    $('vModalClose').textContent = T('Đóng', 'Close');
     window.G9K.load({ progress: C.reached, show: C.label, round: ['now'] }).then(function (o) { kept = C.clean(o); home(); window.G9K.ready(); });
 })();
