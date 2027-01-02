@@ -225,7 +225,6 @@ The game never explains this in words. The baskets at the bottom always show fiv
     sources: [
         { title: 'Video tóm tắt toàn bộ cuộc đời Đức Giêsu: từ Bê-lem đến mộ trống — kênh Ánh Sáng Lời Ngài', url: 'https://www.youtube.com/watch?v=fMBshA8CVyc', accessed: '2027-01-02' },
         { title: 'Sách đọc kèm video: Tám chặng cuộc đời Đức Giêsu — 9K Highlights', url: 'https://9k-highlights.vercel.app/read/tam-chang-cuoc-doi-chua-giesu', accessed: '2027-01-02' },
-        { title: 'Mã nguồn 9K Highlights trên GitHub', url: 'https://github.com/khanhlegood2/9K-Highlights', accessed: '2027-01-02' },
     ],
     updated: '2027-01-02',
 } satisfies WikiPage;
