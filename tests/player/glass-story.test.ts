@@ -87,7 +87,9 @@ test('the nine-segment video in the game: owner asked 2/1/2027, loaded only on a
     assert.match(js, /fMBshA8CVyc/);
     const seg = js.match(/VSEG = \[([^\]]+)\]/)?.[1].split(',').map((s) => Number(s.trim()));
     assert.deepEqual(seg, [426, 630, 878, 1131, 1658, 2216, 3024, 3190, 3873]);
-    assert.match(css, /#videos\{display:none\}/, 'hidden until a wide landscape screen');
+    // Owner, 2/1/2027 (revised): the panel is always in the game, directly under the piece tray, at any size.
+    assert.match(css, /#videos\{display:flex/, 'the panel shows at every size, even in an unmaximised frame');
+    assert.ok(html.indexOf('id="tray"') < html.indexOf('id="videos"') && html.indexOf('id="videos"') < html.indexOf('id="told"'), 'directly under the tray, above the story card');
     // Owner, 2/1/2027: the same nine segments as previews under the windows on the home screen.
     assert.match(html, /id="vHome"/);
     assert.match(html, /id="vModal"/);
