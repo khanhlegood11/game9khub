@@ -67,4 +67,4 @@ Cùng phong cách kính màu với hai game trước (chủ dự án đã duyệ
 1. Nhóm "arcade" ở trang chủ: người soạn chọn, chờ chủ dự án duyệt. Tên game do chủ dự án chốt (xem đầu tài liệu).
 2. Kiểm định lời kể (Tiến sĩ), cùng đợt hai game trước.
 3. Luật tín ngưỡng, tôn giáo: chưa có ý kiến luật sư, như tài liệu 165, 166. Ngoại lệ A6 nay là ba game theo quyết định chủ dự án 2/1/2027 (file 02, file 01 đã sửa cùng ngày).
-4. Trang wiki và bài hướng dẫn cho game này chưa làm; làm khi chủ dự án yêu cầu, theo chuẩn hai game trước.
+4. ~~Trang wiki và bài hướng dẫn cho game này~~ đã làm cùng ngày 2/1/2027 theo yêu cầu chủ dự án (mục "Bài hướng dẫn" ở trên), chờ merge.
