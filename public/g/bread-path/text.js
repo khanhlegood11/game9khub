@@ -95,8 +95,7 @@
                 ['fire', 'Bánh bên bếp lửa', 'Bread by the fire', 'Bánh lại được bẻ ra bên bếp lửa cho các bạn hữu.', 'Bread is broken again by the fire for his friends.'],
             ],
         ],
-        approach: ['Chạm màn hình khi em bé vào vòng sáng quanh mốc nhé.', 'Tap the screen when the boy steps into the glowing ring around the marker.'],
-        miss: ['Đi qua mốc này rồi. Chơi lại chặng để tới đủ bốn mốc nhé.', 'Past this marker now. Replay the stage to reach all four markers.'],
+        approach: ['Chạm vào mốc chuyện tiếp theo ven đường để em bé đi tới đó nhé.', 'Tap the next story marker by the road so the boy walks there.'],
         end: ['Đi hết tám chặng đường, người cuối cùng bên bờ hồ cũng có phần của mình.', 'At the end of the eight stages, the last person by the lake has a share too.'],
     };
     root.BREAD_PATH_TEXT = TEXT;

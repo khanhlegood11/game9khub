@@ -71,6 +71,12 @@ button:focus-visible{outline:3px solid #ffe27a;outline-offset:3px}
 #fx b{position:absolute;font-size:1.2rem;color:#ffe27a;text-shadow:0 2px 4px #000a;translate:-50% -50%;animation:float .9s ease-out forwards}
 @keyframes pop{from{opacity:0;transform:scale(.5);transform-box:fill-box;transform-origin:center bottom}}
 @keyframes zonepulse{50%{opacity:.45}}
+.beat.next .zone{stroke-width:6px;fill:#2fbf6a4d;animation:nextpulse 1s ease-in-out infinite}
+.beat.nope .zone{stroke:#e0563a;fill:#e0563a26}
+.gate.next{animation:nextpulse 1s ease-in-out infinite}
+#vChips button.now{border-color:#ffd76a}
+@keyframes nextpulse{50%{opacity:.4}}
+
 @keyframes joy{40%{transform:translateY(-6px)}}
 @keyframes bump{50%{transform:scale(1.15)}}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
