@@ -74,3 +74,20 @@ button:focus-visible{outline:3px solid #ffe27a;outline-offset:3px}
   #gallery{grid-template-columns:repeat(9,1fr);grid-template-rows:minmax(0,1fr);flex:0 1 240px}
 }
 @media (prefers-reduced-motion:reduce){*,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}#fx{display:none}}
+/* video chín đoạn trong game (chủ dự án 2/1/2027): cột phải khi màn hình ngang đủ rộng, hẹp thì ẩn hẳn */
+#videos{display:none}
+#vTitle{font-size:1.05rem;text-align:center;text-shadow:0 2px 0 #0005;flex:none}
+#vFacade{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:radial-gradient(circle at 50% 35%,#3a3f8f,#191b45 70%);color:#fff;overflow:hidden}
+#vFacade .play{position:absolute;inset:0;display:grid;place-items:center}
+#vFacade .disc{width:56px;height:56px;border-radius:50%;background:#000b;display:grid;place-items:center;font-size:1.4rem;padding-left:4px;box-shadow:0 6px 18px #0009}
+#vMount iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000;display:block}
+#vClose{align-self:flex-end;flex:none}
+#vList{display:flex;flex-direction:column;gap:6px;overflow-y:auto;min-height:0}
+#vList button{min-height:44px;width:100%;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;border:2px solid #ffffff2b;border-radius:12px;background:#0003;padding:8px 12px;font-weight:700;text-align:left}
+#vList button .t{font-size:.85rem;color:#cfd3ff;font-variant-numeric:tabular-nums}
+#vList button.now{border-color:#ffd76a}
+#vList button.playing{background:#ffd76a33;border-color:#ffd76a}
+@media (min-aspect-ratio:1/1) and (min-width:1180px){
+  #play{max-width:1440px;grid-template-columns:minmax(0,1fr) 290px 304px;column-gap:20px}
+  #videos{display:flex;flex-direction:column;gap:8px;grid-column:3;grid-row:2/4;min-height:0}
+}

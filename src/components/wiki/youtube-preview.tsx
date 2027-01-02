@@ -100,7 +100,7 @@ export function YoutubeLink({ href, label, copy, children }: Props) {
                                     src={youtubeEmbedUrl(video)}
                                     title={`${copy.watch}: ${label}`}
                                     loading="lazy"
-                                    allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
+                                    allow="autoplay; encrypted-media; picture-in-picture"
                                     allowFullScreen
                                     referrerPolicy="strict-origin-when-cross-origin"
                                 />
