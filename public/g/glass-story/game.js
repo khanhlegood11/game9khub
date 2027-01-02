@@ -145,6 +145,7 @@
     }
     function openWindow(i, resume) {
         at = i; scene = SCENES[i]; placed = {}; picked = null; drag = null; idle = 0; seconds = resume ? resume.t : 0;
+        vNow = i; vPaint();
         if (resume) resume.p.forEach(function (id) { if (pieceOf(id)) placed[id] = true; });
         home.hidden = true; play.hidden = false; told.hidden = true; tray.hidden = false; tip.hidden = false;
         $('title').textContent = (i + 1) + ' · ' + TEXT[i][VI ? 0 : 1];
@@ -188,8 +189,57 @@
         showHome();
     };
 
+    /* ---------- video chín đoạn ở cột phải (chủ dự án 2/1/2027): bấm mới tải khung video, đúng luật video file 02 ---------- */
+    var VID = 'fMBshA8CVyc', VSEG = [426, 630, 878, 1131, 1658, 2216, 3024, 3190, 3873], VTIMES = ['07:06', '10:30', '14:38', '18:51', '27:38', '36:56', '50:24', '53:10', '1:04:33'];
+    var vNow = -1, vPlaying = -1, vBtns = [];
+    function vFacade() {
+        $('vMount').innerHTML = '<button type="button" id="vFacade" aria-label="' + T('Xem video', 'Watch the video') + '"><span class="play" aria-hidden="true"><span class="disc">▶</span></span></button>';
+        $('vFacade').onclick = function () { vLoad(vNow >= 0 ? vNow : -2); };
+    }
+    function vLoad(n) {
+        vPlaying = n;
+        var start = n >= 0 ? VSEG[n] : 0;
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + VID + '?autoplay=1&playsinline=1&rel=0' + (start ? '&start=' + start : '');
+        f.title = T('Video chín ô kính', 'Nine windows video');
+        f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+        f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        var m = $('vMount'); m.textContent = ''; m.appendChild(f);
+        $('vClose').hidden = false;
+        vPaint();
+    }
+    function vStop() {
+        if (vPlaying === -1) return;
+        vPlaying = -1; vFacade(); $('vClose').hidden = true; vPaint();
+    }
+    function vPaint() {
+        vBtns.forEach(function (b, n) {
+            b.classList.toggle('now', n === vNow);
+            b.classList.toggle('playing', n === vPlaying);
+            if (n === vPlaying) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+        });
+    }
+    function vBuild() {
+        $('vTitle').textContent = T('Nghe kể chuyện chín ô kính', 'Hear the nine windows told');
+        $('vClose').textContent = T('Đóng', 'Close');
+        $('vClose').onclick = vStop;
+        var list = $('vList'); list.textContent = '';
+        TEXT.forEach(function (row, n) {
+            var li = document.createElement('li');
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.innerHTML = '<span>' + (n + 1) + ' · ' + row[VI ? 0 : 1] + '</span><span class="t">' + VTIMES[n] + '</span>';
+            b.setAttribute('aria-label', T('Xem đoạn ', 'Watch segment ') + (n + 1) + ' · ' + row[VI ? 0 : 1]);
+            b.onclick = function () { vLoad(n); };
+            li.appendChild(b); list.appendChild(li); vBtns.push(b);
+        });
+        vFacade();
+    }
+
     /* ---------- chín ô kính ---------- */
     function showHome() {
+        vStop();
         play.hidden = true; home.hidden = false; gallery.textContent = '';
         var all = kept.done >= SCENES.length;
         SCENES.forEach(function (sc, i) {
@@ -223,5 +273,6 @@
     document.title = T('9 Ô Kính Nhiệm Màu', '9 Wondrous Glass Windows');
     home.querySelector('h1').textContent = document.title;
     paintSound();
+    vBuild();
     window.G9K.load({ progress: C.reached, show: C.label, round: ['now'] }).then(function (o) { kept = C.clean(o); showHome(); window.G9K.ready(); });
 })();

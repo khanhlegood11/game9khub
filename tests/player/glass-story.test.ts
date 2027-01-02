@@ -66,7 +66,9 @@ test('a save is checked before use, and says what "Đang chơi dở" may show', 
 test('the page: the SDK first, nothing from outside, Vietnamese title, on the puzzle shelf', () => {
     const html = read(DIR + 'index.html'), all = ['index.html', 'game.js', 'core.js', 'scenes.js', 'text.js', 'game.css'].map((f) => read(DIR + f)).join('\n');
     assert.match(html, /<script src="\.\.\/g9k\.js"><\/script>\s*<script src="\.\.\/shell\.js">/);
-    assert.doesNotMatch(all, /https?:\/\/(?!www\.w3\.org\/2000\/svg)|fetch\(|XMLHttpRequest|WebSocket|<img|url\((?!#)/);
+    // Owner, 2/1/2027: the nine-segment video preview inside the game is the one outside address allowed,
+    // and only as the no-cookie embed built after a tap (test below). Everything else stays self-contained.
+    assert.doesNotMatch(all, /https?:\/\/(?!www\.w3\.org\/2000\/svg|www\.youtube-nocookie\.com\/embed\/)|fetch\(|XMLHttpRequest|WebSocket|<img|url\((?!#)/);
     const game = ownGames.find((g) => g.id === 'g9k-glass-story');
     assert.equal(game?.title, '9 Ô Kính Nhiệm Màu');
     assert.equal(game?.category, 'puzzle');
@@ -74,4 +76,16 @@ test('the page: the SDK first, nothing from outside, Vietnamese title, on the pu
     assert.doesNotMatch(`${game?.url} ${game?.image} ${game?.id}`, /jesus|christ|bible|gospel|church|easter|holy|god/i);
     // The rule that allows this one game names it, and keeps the rest of A6.
     assert.match(read('docs/quy-tac/02-noi-dung-an-toan.md'), /Ngoại lệ \(chủ dự án 2\/1\/2027\):\*\* được làm \*\*hai\*\* game tự làm[^|]*9 Ô Kính Nhiệm Màu/);
+});
+
+test('the nine-segment video in the game: owner asked 2/1/2027, loaded only on a tap', () => {
+    const js = read(DIR + 'game.js'), html = read(DIR + 'index.html'), css = read(DIR + 'game.css');
+    assert.match(html, /id="videos"/);
+    assert.doesNotMatch(html, /youtube/i, 'nothing from outside is in the static page');
+    assert.match(js, /createElement\('iframe'\)/, 'the player is built only after a press');
+    assert.match(js, /youtube-nocookie\.com\/embed\//);
+    assert.match(js, /fMBshA8CVyc/);
+    const seg = js.match(/VSEG = \[([^\]]+)\]/)?.[1].split(',').map((s) => Number(s.trim()));
+    assert.deepEqual(seg, [426, 630, 878, 1131, 1658, 2216, 3024, 3190, 3873]);
+    assert.match(css, /#videos\{display:none\}/, 'hidden until a wide landscape screen');
 });
