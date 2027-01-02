@@ -6,7 +6,9 @@ import { WIKI_COPY } from '@/src/lib/wiki/copy';
 import { plain } from '@/src/lib/wiki/markdown';
 import type { Block, Inline, ListBlock } from '@/src/lib/wiki/markdown';
 import type { WikiLang } from '@/src/lib/wiki/types';
+import { youtubeVideo } from '@/src/lib/wiki/youtube';
 import { TermCard } from './term-card';
+import { YoutubeLink } from './youtube-preview';
 
 const LINK = 'font-medium text-color_accent underline underline-offset-4 hover:no-underline';
 const PLAY_BUTTON = 'inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-color_accent px-3 py-2 text-sm font-bold text-white transition hover:brightness-110 dark:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent';
@@ -27,6 +29,14 @@ function Spans({ spans, lang }: { spans: Inline[]; lang: WikiLang }): ReactNode 
             case 'italic':
                 return <em key={i}><Spans spans={s.children} lang={lang} /></em>;
             case 'link':
+                // A YouTube watch link opens its preview on the page; every other link stays a plain one.
+                if (s.external && youtubeVideo(s.href)) {
+                    return (
+                        <YoutubeLink key={i} href={s.href} label={plain(s.children)} copy={WIKI_COPY[lang].video}>
+                            <Spans spans={s.children} lang={lang} />
+                        </YoutubeLink>
+                    );
+                }
                 return s.external ? (
                     <a key={i} href={s.href} target="_blank" rel="noopener nofollow" className={LINK}><Spans spans={s.children} lang={lang} /></a>
                 ) : (
