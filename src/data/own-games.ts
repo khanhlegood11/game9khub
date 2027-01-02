@@ -762,7 +762,7 @@ export const ownGames: OwnGame[] = [
         title: '8 Chặng Đường Bánh Thánh',
         url: '/g/bread-path/index.html',
         image: '/g/covers/bread-path.png',
-        description: 'Em bé xách giỏ bánh và cá đi qua tám chặng đường, từ Truyền Tin ở Na-da-rét, đêm Bê-lem Nhà Bánh, tới đường Em-mau lúc tảng sáng. Chạm màn hình đúng lúc tới gần người đang chờ để dừng lại chia bánh; tám chặng mở lần lượt, mỗi chặng một câu kể. Ai cũng chơi được.',
+        description: 'Em bé xách giỏ bánh đi trên bản đồ hai chiều của tám nơi câu chuyện diễn ra, từ làng Na-da-rét, đêm Bê-lem Nhà Bánh, tới bờ hồ lúc tảng sáng. Mỗi chặng một bản đồ riêng; chạm màn hình lúc tới gần mốc chuyện để dừng lại xem chuyện. Ai cũng chơi được.',
         searchEn: 'Eight stages bread journey walking game.',
         category: 'arcade',
         added: '2027-01-02',

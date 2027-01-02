@@ -9,7 +9,7 @@ import type { PlayComboGame } from './playcombo';
  * would ride along on every page (tests/player/client-bundle.test.ts).
  */
 export const OWN_GAME_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
-    'g9k-bread-path': 'Walk with a little boy carrying bread and fish through eight stages of road, from Nazareth at dawn to the lakeside after the resurrection. Tap just as he comes near someone waiting, to stop and share. Everyone is welcome.',
+    'g9k-bread-path': 'Walk a little boy with a bread basket across two-dimensional maps of the eight places where the story happens, from Nazareth village to the lakeshore at dawn. Each stage has its own map; tap as he nears a story marker to stop and read. Everyone is welcome.',
     'g9k-share-bread': 'Help share five loaves and two fish with the crowd sitting on the grassy hill, in the story the Gospels tell of Jesus. Tap the bread or the fish basket, then a group that waits; ten rounds of sharing, then gather the twelve baskets left over. Everyone is welcome.',
     'g9k-glass-story': 'Set nine stained-glass windows, each a scene from the life of Jesus as the Gospels tell it, from Bethlehem to the empty tomb. Drag each piece of glass into the frame; when a window is whole, light shines through and the story is told. Everyone is welcome.',
     'g9k-science-match': 'Match each idea with its meaning over three rounds: the human body, the cell and the Solar System. The fewer mistakes, the higher your score.',

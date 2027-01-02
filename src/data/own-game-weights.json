@@ -396,9 +396,9 @@
         "slow": 0
     },
     "g9k-bread-path": {
-        "kb": 30,
+        "kb": 34,
         "webgl": false,
-        "fps": 59,
-        "slow": 0
+        "fps": 56,
+        "slow": 1
     }
 }

@@ -1,14 +1,14 @@
-/** 8 Chặng Đường Bánh Thánh · màn hình và lượt chơi. Bản lưu và điểm ở core.js, hình ở art.js, lời kể ở text.js. */
+/** 8 Chặng Đường Bánh Thánh · màn hình và lượt chơi trên bản đồ 2D từng chặng. Bản lưu và điểm ở core.js, bản đồ và hình ở art.js, lời kể ở text.js. */
 (function () {
     'use strict';
-    var C = window.BreadPathCore, A = window.BreadPathArt, TEXT = window.BREAD_PATH_TEXT, T = window.T, NS = 'http://www.w3.org/2000/svg';
+    var C = window.BreadPathCore, A = window.BreadPathArt, TEXT = window.BREAD_PATH_TEXT, T = window.T;
     var VI = document.documentElement.lang === 'vi', L = VI ? 0 : 1;
     var $ = function (id) { return document.getElementById(id); };
     var stageEl = $('stage'), tip = $('tip'), card = $('card'), fx = $('fx'), fedBox = $('fed'), dots = $('dots');
     var VIEW_W = 640, VIEW_H = 450;
-    var kept = C.clean(null), svg = null, boyG = null, pplEls = [], refillG = null;
-    var stage = 0, people = [], states = [], boyX = 60, score = 0, servedCount = 0, baskB = C.CAPB, baskF = C.CAPF;
-    var inRound = false, raf = null, lastT = 0, phase = 0, refillUsed = false, hinted = -1, lastHintAt = 0;
+    var kept = C.clean(null), svg = null, boyG = null, beatEls = [], path = null, beatPts = [];
+    var stage = 0, beats = [], states = [], boyPos = 40, score = 0, doneCount = 0;
+    var inRound = false, raf = null, lastT = 0, phase = 0, hinted = -1, lastHintAt = 0, stopUntil = 0, lastDoneAt = 0;
 
     /* ---------- âm thanh ---------- */
     var audio = null, muted = false;
@@ -30,7 +30,7 @@
     $('sound').onclick = function () { muted = !muted; try { localStorage.setItem('path-muted', muted ? '1' : '0'); } catch (e) { /* bỏ qua */ } paintSound(); };
 
     /* ---------- video các chặng ngay trong game (chủ dự án 2/1/2027): khung ngoài chỉ tải sau khi bấm,
-       mở ngay tại chỗ không hộp phủ; đợt chia vẫn chạy tiếp khi xem, vào chặng mới hay hiện thẻ kể là video dừng ngay */
+       mở ngay tại chỗ không hộp phủ; em bé vẫn đi tiếp khi xem, vào chặng mới hay hiện thẻ kể là video dừng ngay */
     var VID = 'fMBshA8CVyc', vPlaying = false, vStage = -1;
     function vFacade() {
         $('vMount').innerHTML = '<button type="button" id="vFacade" aria-label="' + T('Xem video', 'Watch the video') + '"><span class="disc">▶</span></button>';
@@ -74,7 +74,7 @@
     }
     $('vClose').onclick = vStop;
 
-    /* ---------- cảnh ---------- */
+    /* ---------- bản đồ một chặng ---------- */
     function say(text) { tip.textContent = text; }
     function centre(el) { var r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
     function burst(x, y, count) {
@@ -85,67 +85,66 @@
         }
     }
     function rise(x, y, text) { var b = document.createElement('b'); b.textContent = text; b.style.left = x + 'px'; b.style.top = y + 'px'; fx.appendChild(b); setTimeout(b.remove.bind(b), 950); }
-    /** A loaf or a fish goes from the boy to the person. */
-    function fly(kind, from, to) {
-        var s = document.createElementNS(NS, 'svg');
-        s.setAttribute('viewBox', '-17 -12 34 24'); s.innerHTML = kind === 'b' ? A.bread(0, 0, 1.4) : A.fish(0, 0, 1.3);
-        s.style.transform = 'translate(' + (from.x - 17) + 'px,' + (from.y - 12) + 'px)';
-        fx.appendChild(s);
-        requestAnimationFrame(function () { requestAnimationFrame(function () { s.style.transform = 'translate(' + (to.x - 17) + 'px,' + (to.y - 12) + 'px) scale(.7)'; }); });
-        setTimeout(s.remove.bind(s), 360);
-    }
     function buildStage(s) {
-        var worldW = C.endX(s) + 80, rx = C.refillX(s);
-        svg = document.createElementNS(NS, 'svg');
+        path = A.makePath(s, C.endX(s));
+        beatPts = beats.map(function (b, i) {
+            var p = A.posAt(path, b.x), pe = A.perpOf(p.ang), side = (i % 2 ? 1 : -1) * 66;
+            return { x: p.x + pe.x * side, y: p.y + pe.y * side };
+        });
+        var tPt = A.posAt(path, C.endX(s) - 46), tPe = A.perpOf(tPt.ang), ePt = A.posAt(path, C.endX(s) - 8);
+        svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
         svg.setAttribute('viewBox', '0 0 ' + VIEW_W + ' ' + VIEW_H);
         svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
         svg.setAttribute('role', 'img');
         svg.setAttribute('aria-label', TEXT.name[s][L]);
-        var html = A.scene(s, worldW);
-        if (rx) html += A.refillProp(rx);
-        html += people.map(function (po, i) {
-            return '<g class="ppl wait" data-i="' + i + '">' + A.zoneRing(po.x) + '<g class="folk">' + A.personFigure(po.x, s * 7 + i, i === 2) + '</g>' + A.bubble(po.x, C.PEOPLE[s][i]) + '</g>';
+        var html = A.scene(s, path, TEXT.short[s][L]);
+        html += beats.map(function (b, i) {
+            var bt = TEXT.beats[s][i];
+            return '<g class="beat wait" data-i="' + i + '" transform="translate(' + Math.round(beatPts[i].x) + ' ' + Math.round(beatPts[i].y) + ')">'
+                + A.zoneRing(0, 0)
+                + '<g transform="scale(1.18)">' + A.beatProp(bt[0]) + '</g>'
+                + '<text class="bcheck" y="-42">✓</text>'
+                + '<g transform="translate(0 50)">' + A.placeLabel(bt[L === 0 ? 1 : 2]) + '</g>'
+                + '</g>';
         }).join('');
-        html += '<g id="boyG">' + A.boyFigure(0, baskB, baskF) + '</g>';
+        html += '<g transform="translate(' + Math.round(tPt.x - tPe.x * 64) + ' ' + Math.round(tPt.y - tPe.y * 64) + ') rotate(' + Math.round(tPt.ang + 180) + ')">' + A.teacherFigure() + '</g>';
+        html += '<g transform="translate(' + Math.round(ePt.x) + ' ' + Math.round(ePt.y) + ') rotate(' + Math.round(ePt.ang) + ')">' + A.gateEnd() + '</g>';
+        html += '<g id="boyG">' + A.boyFigure(0) + '</g>';
         svg.innerHTML = html;
         stageEl.textContent = '';
         stageEl.appendChild(svg);
         boyG = svg.querySelector('#boyG');
-        pplEls = Array.prototype.slice.call(svg.querySelectorAll('.ppl'));
-        refillG = rx ? svg.querySelector('.refillp') : null;
+        beatEls = Array.prototype.slice.call(svg.querySelectorAll('.beat'));
         applyStates();
         paintBoy(true);
     }
     function applyStates() {
         states.forEach(function (st, i) {
-            var el = pplEls[i];
+            var el = beatEls[i];
             if (!el) return;
             el.classList.toggle('wait', st === 0);
             el.classList.toggle('served', st === 1);
             el.classList.toggle('missed', st === 2);
         });
-        if (refillG) refillG.style.opacity = refillUsed ? '.35' : '1';
     }
     function paintBoy(force) {
-        var ph = Math.floor(boyX / 46) % 2;
+        if (!path) return;
+        var pt = A.posAt(path, boyPos), pe = A.perpOf(pt.ang), bob = Math.sin(boyPos / 23) * 2.2;
+        var bx = pt.x + pe.x * bob, by = pt.y + pe.y * bob;
+        var ph = Math.floor(boyPos / 46) % 2;
         if (boyG) {
-            boyG.setAttribute('transform', 'translate(' + Math.round(boyX) + ' 0)');
-            if (force || ph !== phase) boyG.innerHTML = A.boyFigure(ph, baskB, baskF);
+            boyG.setAttribute('transform', 'translate(' + Math.round(bx) + ' ' + Math.round(by) + ') rotate(' + Math.round(pt.ang) + ') scale(1.35)');
+            if (force || ph !== phase) boyG.innerHTML = A.boyFigure(ph);
         }
         phase = ph;
         if (svg) {
-            var worldW = C.endX(stage) + 80;
-            var camX = Math.max(0, Math.min(worldW - VIEW_W, boyX - 230));
-            svg.setAttribute('viewBox', Math.round(camX) + ' 0 ' + VIEW_W + ' ' + VIEW_H);
+            var camX = Math.max(0, Math.min(Math.max(0, path.worldW - VIEW_W), bx - 320));
+            var camY = Math.max(0, Math.min(Math.max(0, path.worldH - VIEW_H), by - 225));
+            svg.setAttribute('viewBox', Math.round(camX) + ' ' + Math.round(camY) + ' ' + VIEW_W + ' ' + VIEW_H);
         }
     }
-    function paintBasket(pop) {
-        $('bBox').innerHTML = '<svg viewBox="0 0 120 70">' + A.basket(60, 48, 2.6) + [[30, 32], [48, 24], [66, 30], [84, 23], [96, 34]].slice(0, Math.min(baskB, 5)).map(function (q) { return A.bread(q[0], q[1], 1.25); }).join('') + '</svg><b>' + baskB + '</b>';
-        $('fBox').innerHTML = '<svg viewBox="0 0 120 70">' + A.basket(60, 48, 2.6) + A.fish(46, 28, 1.7) + A.fish(78, 24, 1.7) + '</svg><b>' + baskF + '</b>';
-        if (pop) { var b = $(pop); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
-    }
     function paintFed() {
-        fedBox.textContent = T('Chặng ', 'Stage ') + (stage + 1) + ': ' + servedCount + '/' + people.length + T(' người có phần', ' fed');
+        fedBox.textContent = T('Chặng ', 'Stage ') + (stage + 1) + ': ' + doneCount + '/' + beats.length + T(' nơi đã tới', ' places visited');
         fedBox.classList.remove('bump'); void fedBox.offsetWidth; fedBox.classList.add('bump');
     }
     function paintDots() {
@@ -153,60 +152,45 @@
         for (var n = 0; n < C.STAGES; n++) { var li = document.createElement('li'); li.className = n === stage && inRound ? 'here' : n < kept.done ? 'on' : ''; dots.appendChild(li); }
     }
     function save(withNow) {
-        if (withNow) kept.now = { s: stage, x: Math.round(boyX), st: states.slice(), sc: score, b: baskB, f: baskF };
+        if (withNow) kept.now = { s: stage, x: Math.round(boyPos), st: states.slice(), sc: score };
         var o = {}; o.progress = kept.done;
         window.G9K.save(kept, o);
     }
-    function leftAhead() { return states.filter(function (v) { return v === 0; }).length; }
 
     /* ---------- một chặng đường ---------- */
-    function serveAttempt() {
+    function actAttempt() {
         if (!inRound || !card.hidden) return;
-        var idx = C.personInZone(stage, states, boyX);
+        var idx = C.beatInZone(stage, states, boyPos);
         if (idx < 0) {
             var now = performance.now();
             if (now - lastHintAt > 1400) { say(TEXT.approach[L]); lastHintAt = now; }
             return;
         }
-        var po = people[idx];
-        if (baskB < po.b || baskF < po.f) { say(T('Giỏ hết món này rồi, tới giỏ đầy lại ở phía trước nhé.', 'The basket is out of this one; a full basket waits ahead.')); return; }
-        var pts = C.pointsFor(boyX - po.x);
-        baskB -= po.b; baskF -= po.f;
-        states[idx] = 1; score += pts; servedCount++;
-        applyStates();
-        paintBasket(po.b ? 'bBox' : 'fBox'); paintFed(); paintBoy(true);
+        var pts = C.pointsFor(boyPos - beats[idx].x);
+        states[idx] = 1; score += pts; doneCount++;
+        stopUntil = performance.now() + 430; lastDoneAt = performance.now();
+        applyStates(); paintFed();
         tone([640, 820]);
-        if (boyG && pplEls[idx]) {
-            var from = centre(boyG.querySelector('.bbasket') || boyG), to = centre(pplEls[idx].querySelector('.folk'));
-            if (po.b) fly('b', from, to);
-            if (po.f) setTimeout(function () { fly('f', centre(boyG), to); }, po.b ? 140 : 0);
-            burst(to.x, to.y, 8); rise(to.x, to.y - 24, '+' + pts);
+        if (beatEls[idx]) {
+            var c = centre(beatEls[idx].querySelector('.prop') || beatEls[idx]);
+            burst(c.x, c.y, 9); rise(c.x, c.y - 26, '+' + pts);
         }
         save(true);
-        say(leftAhead() ? T('Còn ' + leftAhead() + ' người phía trước', leftAhead() + (leftAhead() === 1 ? ' person ahead' : ' people ahead')) : T('Đủ người rồi, đi tới cổng cuối chặng nào.', 'Everyone served; walk on to the end of the stage.'));
+        say(TEXT.beats[stage][idx][L === 0 ? 3 : 4]);
     }
     function step(dtMs) {
-        var prevX = boyX;
-        boyX += C.SPEED[stage] * dtMs / 1000;
-        var rx = C.refillX(stage);
-        if (rx && !refillUsed && prevX < rx && boyX >= rx) {
-            refillUsed = true; baskB = C.CAPB; baskF = C.CAPF;
-            applyStates(); paintBasket('bBox'); paintBoy(true);
-            tone([880, 1174]);
-            if (refillG) { var fc = centre(refillG); burst(fc.x, fc.y - 30, 10); }
-            say(TEXT.refill[L]);
-            save(true);
-        }
+        if (performance.now() < stopUntil) { paintBoy(false); return; }
+        boyPos += C.SPEED[stage] * dtMs / 1000;
         var missedAny = false;
-        people.forEach(function (po, i) {
-            if (states[i] === 0 && boyX > po.x + C.ZONE) { states[i] = 2; missedAny = true; }
+        beats.forEach(function (b, i) {
+            if (states[i] === 0 && boyPos > b.x + C.ZONE) { states[i] = 2; missedAny = true; }
         });
         if (missedAny) { applyStates(); paintFed(); say(TEXT.miss[L]); save(true); }
         var nextIdx = -1, i;
-        for (i = 0; i < people.length; i++) if (states[i] === 0) { nextIdx = i; break; }
-        if (nextIdx >= 0 && hinted !== nextIdx && boyX > people[nextIdx].x - 320) { hinted = nextIdx; say(TEXT.approach[L]); }
+        for (i = 0; i < beats.length; i++) if (states[i] === 0) { nextIdx = i; break; }
+        if (nextIdx >= 0 && hinted !== nextIdx && performance.now() - lastDoneAt > 2200 && boyPos > beats[nextIdx].x - 330) { hinted = nextIdx; say(TEXT.approach[L]); }
         paintBoy(false);
-        if (boyX >= C.endX(stage)) { boyX = C.endX(stage); paintBoy(true); finishStage(); }
+        if (boyPos >= C.endX(stage)) { boyPos = C.endX(stage); paintBoy(true); finishStage(); }
     }
     function tick(ts) {
         if (!inRound) return;
@@ -218,26 +202,21 @@
     function startStage(s, resume) {
         vStop();
         stage = s;
-        people = C.peopleOf(s);
-        states = resume ? resume.st.slice() : people.map(function () { return 0; });
-        boyX = resume ? resume.x : 60;
+        beats = C.beatsOf(s);
+        states = resume ? resume.st.slice() : beats.map(function () { return 0; });
+        boyPos = resume ? resume.x : 40;
         score = resume ? resume.sc : 0;
-        baskB = resume ? resume.b : C.CAPB;
-        baskF = resume ? resume.f : C.CAPF;
-        servedCount = states.filter(function (v) { return v === 1; }).length;
-        var rx = C.refillX(s);
-        refillUsed = !!(rx && boyX >= rx);
-        hinted = -1; phase = 0;
+        doneCount = states.filter(function (v) { return v === 1; }).length;
+        hinted = -1; phase = 0; stopUntil = 0; lastDoneAt = 0;
         buildStage(s);
         card.hidden = true;
         $('homebar').hidden = true;
         $('vChips').hidden = true;
-        $('basket').hidden = false;
         fedBox.hidden = false; dots.hidden = false; $('back').hidden = false;
         $('vTitle').textContent = T('Nghe kể: ', 'Hear: ') + TEXT.name[s][L];
         vFacade();
-        paintDots(); paintFed(); paintBasket();
-        say(resume ? T('Đi tiếp nào.', 'Walk on.') : s === 0 ? T('Em bé đang đi. Chạm màn hình khi tới gần người chờ để dừng lại chia bánh.', 'The boy is walking. Tap the screen near a waiting person to stop and share.') : TEXT.approach[L]);
+        paintDots(); paintFed();
+        say(resume ? T('Đi tiếp nào.', 'Walk on.') : TEXT.approach[L]);
         inRound = true;
         if (raf) cancelAnimationFrame(raf);
         lastT = 0;
@@ -251,12 +230,11 @@
         kept.done = Math.max(kept.done, stage + 1);
         kept.now = null;
         save();
-        window.G9K.roundEnd(score, { stats: { stage: stage + 1, served: servedCount } });
+        window.G9K.roundEnd(score, { stats: { stage: stage + 1, served: doneCount } });
         tone([523, 659, 784, 1047], 'sine', 0.12);
         var last = stage === C.STAGES - 1;
-        $('basket').hidden = true;
         show(T('Chặng ' + (stage + 1) + ' xong', 'Stage ' + (stage + 1) + ' done'), last ? TEXT.end[L] : TEXT.tell[stage][L],
-            T('Điểm', 'Score') + ': ' + window.num(score) + ' · ' + servedCount + '/' + people.length + T(' người có phần', ' people fed'),
+            T('Điểm', 'Score') + ': ' + window.num(score) + ' · ' + doneCount + '/' + beats.length + T(' nơi đã tới', ' places visited'),
             last ? T('Xong', 'Done') : T('Chặng tiếp theo', 'Next stage'),
             function () { if (last) home(); else startStage(stage + 1); });
     }
@@ -293,14 +271,12 @@
         inRound = false;
         if (raf) cancelAnimationFrame(raf);
         stage = Math.min(kept.now ? kept.now.s : kept.done, C.STAGES - 1);
-        people = C.peopleOf(stage);
-        states = people.map(function () { return 0; });
-        boyX = 60; score = 0; servedCount = 0;
-        baskB = C.CAPB; baskF = C.CAPF; refillUsed = false;
+        beats = C.beatsOf(stage);
+        states = beats.map(function () { return 0; });
+        boyPos = 40; score = 0; doneCount = 0;
         buildStage(stage);
         $('homebar').hidden = false;
         $('vChips').hidden = false;
-        $('basket').hidden = true;
         fedBox.hidden = true; dots.hidden = true; $('back').hidden = true;
         $('vTitle').textContent = T('Nghe kể tám chặng đường', 'Hear the eight stages told');
         $('vMount').textContent = '';
@@ -325,9 +301,9 @@
     };
     $('askNo').onclick = function () { $('ask').hidden = true; };
     $('askYes').onclick = function () { $('ask').hidden = true; kept = C.clean({ best: kept.best }); var o = {}; o.progress = kept.done; window.G9K.save(kept, o); home(); };
-    stageEl.addEventListener('pointerdown', function (e) { if (!e.target.closest('button')) serveAttempt(); });
+    stageEl.addEventListener('pointerdown', function (e) { if (!e.target.closest('button')) actAttempt(); });
     document.addEventListener('keydown', function (e) {
-        if (e.code === 'Space' && inRound && card.hidden) { e.preventDefault(); serveAttempt(); }
+        if (e.code === 'Space' && inRound && card.hidden) { e.preventDefault(); actAttempt(); }
     });
 
     document.title = T('8 Chặng Đường Bánh Thánh', '8 Stages of the Holy Bread Road');
