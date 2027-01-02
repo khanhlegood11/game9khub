@@ -53,9 +53,11 @@ test('a video is fine only when YouTube says so on every point; anything missing
     assert.equal(with_({ madeForKids: undefined }), 'kids');
     assert.equal(with_({}, { contentRating: { ytRating: 'ytAgeRestricted' } }), 'adult');
     assert.equal(with_({}, { duration: 'PT30M' }), 'ok');
-    for (const duration of ['PT30M1S', 'PT2H', 'P1DT1S', 'P0D', 'PT0S', undefined]) assert.equal(with_({}, { duration }), 'long', String(duration));
+    assert.equal(with_({}, { duration: 'PT2H' }), 'ok');
+    assert.equal(with_({}, { duration: 'PT4H' }), 'ok');
+    for (const duration of ['PT4H1S', 'P1DT1S', 'P0D', 'PT0S', undefined]) assert.equal(with_({}, { duration }), 'long', String(duration));
     assert.equal(seconds('PT1H2M3S'), 3723);
-    assert.equal(MAX_SECONDS, 1800);
+    assert.equal(MAX_SECONDS, 4 * 60 * 60);
 });
 
 test('YouTube is only for people known to be 18 or older; unknown age counts as a child', () => {
@@ -78,7 +80,7 @@ test('the words are there in 12 languages, with their blanks', () => {
         }
         for (const t of TOPICS) assert.ok(c[`t_${t}`]);
         for (const r of REPORT_REASONS) assert.ok(c[`r_${r}`]);
-        assert.ok(c.hint.includes(String(MAX_SECONDS / 60)), code);
+        assert.ok(c.hint.includes(String(MAX_SECONDS / 3600)) && c.n_unfit.includes(String(MAX_SECONDS / 3600)), code);
         assert.ok(c.n_rate.includes(String(PER_DAY)), code);
     }
 });

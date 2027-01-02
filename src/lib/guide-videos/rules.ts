@@ -21,8 +21,8 @@ export const PER_GAME = 3;
 export const PER_DAY = 3;
 /** Refused and withdrawn links are deleted after this long. */
 export const DROP_AFTER_DAYS = 90;
-/** A guide, not a stream. */
-export const MAX_SECONDS = 30 * 60;
+/** A guide, not a stream; raised past three hours at the owner's word (2/1/2027), was 30 * 60. */
+export const MAX_SECONDS = 4 * 60 * 60;
 
 const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
 export const isVideoId = (v: unknown): v is string => typeof v === 'string' && VIDEO_ID.test(v);
