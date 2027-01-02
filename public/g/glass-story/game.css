@@ -105,13 +105,12 @@ button:focus-visible{outline:3px solid #ffe27a;outline-offset:3px}
 /* video chín đoạn ở trang đầu (chủ dự án 2/1/2027): luôn hiện ở mọi kích thước kể cả khung nhúng chưa mở to;
    bấm đoạn nào video mở ngay trong màn hình đầu, không hộp popup và không cuộn */
 #home{overflow-y:auto}
-#home.playing #gallery{display:none}
 #vHome{display:flex;flex-direction:column;gap:6px;width:100%;flex:none}
 #vHomeTitle{font-size:1.05rem;text-align:center;text-shadow:0 2px 0 #0005;margin:0;flex:none}
 #vHomeFacade{display:grid;place-items:center;width:min(100%,560px);margin-inline:auto;height:48px;border:0;border-radius:12px;background:radial-gradient(circle at 50% 35%,#3a3f8f,#191b45 70%);color:#fff}
 #vHomeFacade .disc{width:36px;height:36px;border-radius:50%;background:#000b;display:grid;place-items:center;font-size:.95rem;padding-left:4px;box-shadow:0 6px 18px #0009}
 #vHomeMount{flex:none}
-#vHomeMount iframe{width:min(100%,560px,58dvh);margin-inline:auto;aspect-ratio:16/9;border:0;border-radius:14px;background:#000;display:block}
+#vHomeMount iframe{width:min(100%,400px,34dvh);margin-inline:auto;aspect-ratio:16/9;border:0;border-radius:14px;background:#000;display:block}
 #vHomeClose{align-self:flex-end;flex:none}
 #vHomeList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:none}
 #vHomeList li{min-width:0}
