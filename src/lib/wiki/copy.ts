@@ -21,6 +21,7 @@ export interface WikiCopy {
     picks: string;
     minutes: (count: number) => string;
     term: { by: string; more: string; close: string };
+    video: { watch: string; open: string; close: string };
     news: string;
     search: { label: string; placeholder: string; none: string; failed: string; found: string };
     info: string;
@@ -64,6 +65,7 @@ export const WIKI_COPY: Record<WikiLang, WikiCopy> = {
         picks: 'Chip chọn hôm nay',
         minutes: (n) => `${n} phút đọc`,
         term: { by: 'Chip giải thích', more: 'Đọc thêm trong Từ điển', close: 'Đóng' },
+        video: { watch: 'Xem video', open: 'Mở trên YouTube', close: 'Đóng' },
         news: 'Đọc Bài Viết từ Chip',
         search: { label: 'Tìm trong Wiki', placeholder: 'Tìm: Mặt Trăng, quang hợp, Chip…', none: 'Chưa có trang nào khớp. Bạn thử từ ngắn hơn, hoặc xem các tủ sách bên dưới.', failed: 'Chưa tải được danh sách. Bạn gõ lại để thử lần nữa.', found: 'Kết quả tìm kiếm' },
         info: 'Thông tin nhanh',
@@ -118,6 +120,7 @@ export const WIKI_COPY: Record<WikiLang, WikiCopy> = {
         picks: 'Chip’s picks today',
         minutes: (n) => `${n} min read`,
         term: { by: 'Chip explains', more: 'Read more in the Glossary', close: 'Close' },
+        video: { watch: 'Watch video', open: 'Open on YouTube', close: 'Close' },
         news: 'Read News from Chip',
         search: { label: 'Search the Wiki', placeholder: 'Try: Moon, photosynthesis, Chip…', none: 'No page matches yet. Try a shorter word, or look through the bookcases below.', failed: 'The list did not load. Type again to retry.', found: 'Search results' },
         info: 'Quick facts',
