@@ -236,6 +236,41 @@
         });
         vFacade();
     }
+    var vFrom = null;
+    function vOpenHome(n, from) {
+        vFrom = from;
+        $('vModalTitle').textContent = (n + 1) + ' · ' + TEXT[n][VI ? 0 : 1] + ' · ' + VTIMES[n];
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + VID + '?autoplay=1&playsinline=1&rel=0&start=' + VSEG[n];
+        f.title = T('Video chín ô kính', 'Nine windows video');
+        f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+        f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        var m = $('vModalMount'); m.textContent = ''; m.appendChild(f);
+        $('vModal').hidden = false;
+        $('vModalClose').focus();
+    }
+    function vCloseHome() {
+        $('vModalMount').textContent = '';
+        $('vModal').hidden = true;
+        if (vFrom) vFrom.focus();
+    }
+    function vBuildHome() {
+        $('vHomeTitle').textContent = T('Nghe kể chuyện chín ô kính', 'Hear the nine windows told');
+        $('vModalClose').textContent = T('Đóng', 'Close');
+        $('vModalClose').onclick = vCloseHome;
+        var list = $('vHomeList'); list.textContent = '';
+        TEXT.forEach(function (row, n) {
+            var li = document.createElement('li');
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'vseg';
+            b.innerHTML = '<span class="vthumb" aria-hidden="true"><span class="disc">▶</span></span><span class="vname">' + (n + 1) + ' · ' + row[VI ? 0 : 1] + '</span><span class="vtime">' + VTIMES[n] + '</span>';
+            b.setAttribute('aria-label', T('Xem đoạn ', 'Watch segment ') + (n + 1) + ' · ' + row[VI ? 0 : 1]);
+            b.onclick = function () { vOpenHome(n, b); };
+            li.appendChild(b); list.appendChild(li);
+        });
+    }
 
     /* ---------- chín ô kính ---------- */
     function showHome() {
@@ -274,5 +309,6 @@
     home.querySelector('h1').textContent = document.title;
     paintSound();
     vBuild();
+    vBuildHome();
     window.G9K.load({ progress: C.reached, show: C.label, round: ['now'] }).then(function (o) { kept = C.clean(o); showHome(); window.G9K.ready(); });
 })();
