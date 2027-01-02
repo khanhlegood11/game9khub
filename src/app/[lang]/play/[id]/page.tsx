@@ -10,6 +10,7 @@ import { GuideVideos } from '@/src/components/guide-videos/guide-videos';
 import { WikiInvite } from '@/src/components/wiki/wiki-invite';
 import { NewsStrip } from '@/src/components/news/news-strip';
 import { EducationGames } from '@/src/components/play/education-games';
+import { GameVideoCard } from '@/src/components/play/game-video-card';
 import { educationGames } from '@/src/lib/shelves/education';
 import { minAge } from '@/src/data/age-ratings';
 import type { Metadata } from 'next';
@@ -184,7 +185,13 @@ export default async function PlayGamePage({ params }: PageProps) {
                 age={age}
                 board={boards[game.id] ?? null}
                 achievements={achievements}
-                education={<EducationGames games={education} current={game.id} locale={locale} />}
+                education={
+                    <div className="space-y-6">
+                        <EducationGames games={education} current={game.id} locale={locale} />
+                        {/* Owner-chosen story video with one tap per segment, for the game that has one. */}
+                        <GameVideoCard gameId={game.id} cover={game.image} locale={locale} />
+                    </div>
+                }
                 news={<NewsStrip gameId={game.id} locale={locale} />}
                 guide={
                     <>
