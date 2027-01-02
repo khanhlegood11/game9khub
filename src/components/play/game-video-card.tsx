@@ -24,8 +24,9 @@ interface GameVideoCardData {
 /**
  * An owner-chosen story video for one game, in the side column under "Game giáo dục" (and under
  * "Game giống thế này" on phones): 9 Ô Kính Nhiệm Màu with the summary video's nine tellings, one
- * tap per window from the game's cover. Nothing calls YouTube before a press (rule 02); the page
- * may draw the card twice (side column and phone column), so it carries no ids.
+ * tap per window, and Năm Chiếc Bánh Hai Con Cá with its single loaves segment (36:56), each from
+ * the game's cover. Nothing calls YouTube before a press (rule 02); the page may draw the card
+ * twice (side column and phone column), so it carries no ids.
  */
 const CARDS: Record<string, GameVideoCardData> = {
     'g9k-glass-story': {
@@ -45,6 +46,18 @@ const CARDS: Record<string, GameVideoCardData> = {
             { start: 3024, time: '50:24', vi: '7 · Vào Giê-ru-sa-lem', en: '7 · Entering Jerusalem' },
             { start: 3190, time: '53:10', vi: '8 · Bữa tối cuối cùng', en: '8 · The Last Supper' },
             { start: 3873, time: '1:04:33', vi: '9 · Đồi Sọ và mộ trống', en: '9 · Calvary and the empty tomb' },
+        ],
+    },
+    // Owner, 2/1/2027: the same summary video, the one segment this game's story is told in.
+    'g9k-share-bread': {
+        videoId: 'fMBshA8CVyc',
+        title: { vi: 'Nghe kể đoạn năm chiếc bánh', en: 'Hear the five loaves told' },
+        line: {
+            vi: 'Đoạn kể chuyện năm chiếc bánh và hai con cá trong video tóm tắt cùng câu chuyện của game. Bấm để xem ngay từ mốc 36:56.',
+            en: "The five loaves and two fish telling from the summary video of the game's own story. Tap to watch from 36:56.",
+        },
+        chapters: [
+            { start: 2216, time: '36:56', vi: 'Năm chiếc bánh, hai con cá', en: 'Five loaves and two fish' },
         ],
     },
 };
