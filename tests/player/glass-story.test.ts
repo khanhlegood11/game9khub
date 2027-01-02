@@ -98,6 +98,8 @@ test('the nine-segment video in the game: owner asked 2/1/2027, loaded only on a
     assert.match(html, /id="vHome"/);
     assert.match(html, /id="vHomeMount"/);
     assert.doesNotMatch(html, /vModal/, 'no popup preview on the home screen: the video opens inline');
+    assert.doesNotMatch(css, /#gallery\{display:none\}/, 'the preview opens in its own strip, never covering the windows');
+    assert.match(js, /function openWindow\(i, resume\) \{\s*vHomeStop\(\);/, 'entering a window stops the home preview at once');
     assert.doesNotMatch(css, /#vHome\{display:none\}/, 'the home previews show at every size, even unmaximised');
     assert.match(js, /vBuildHome/);
 });

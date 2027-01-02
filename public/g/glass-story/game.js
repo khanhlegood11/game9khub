@@ -144,6 +144,7 @@
         }
     }
     function openWindow(i, resume) {
+        vHomeStop(); // vào ghép ô nào là dừng video preview ở màn hình đầu ngay (chủ dự án 2/1/2027)
         at = i; scene = SCENES[i]; placed = {}; picked = null; drag = null; idle = 0; seconds = resume ? resume.t : 0;
         vNow = i; vPage = Math.floor(i / 3); vPaint();
         if (resume) resume.p.forEach(function (id) { if (pieceOf(id)) placed[id] = true; });
@@ -268,12 +269,11 @@
         f.referrerPolicy = 'strict-origin-when-cross-origin';
         var m = $('vHomeMount'); m.textContent = ''; m.appendChild(f);
         $('vHomeClose').hidden = false;
-        $('home').classList.add('playing');
         vHomePaint();
     }
     function vHomeStop() {
         if (vHomePlaying === -1) { vHomeFacade(); return; }
-        vHomePlaying = -1; $('home').classList.remove('playing'); vHomeFacade(); $('vHomeClose').hidden = true; vHomePaint();
+        vHomePlaying = -1; vHomeFacade(); $('vHomeClose').hidden = true; vHomePaint();
     }
     function vBuildHome() {
         $('vHomeTitle').textContent = T('Nghe kể chuyện chín ô kính', 'Hear the nine windows told');
