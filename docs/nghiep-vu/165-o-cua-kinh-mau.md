@@ -70,7 +70,7 @@ Lời kể (`public/g/glass-story/text.js`, tiếng Việt và tiếng Anh): ph�
 - Thư mục `public/g/glass-story/` (`core.js` bản lưu và điểm, `scenes.js` hình, `text.js` lời kể, `game.js` màn hình), id `g9k-glass-story`. Đường dẫn không chứa chữ tôn giáo (skill `game9k-english-urls`).
 - Kéo thả, hoặc chạm mảnh rồi chạm chỗ của nó. Không dùng canvas nên không có clip.
 - `G9K.roundStart` khi mở một ô, `G9K.roundEnd(điểm, { stats: { time, placed } })` khi ghép xong, `G9K.roundEnd()` khi bỏ dở.
-- Migration `20270313090000_own_game_glass_story` (một dòng `GameCuration`). Đã chạy lại toàn bộ migration và 130 test SQL trên Postgres tạm: đạt. **Chưa đẩy lên Supabase.**
+- Migration `20270313090000_own_game_glass_story` (một dòng `GameCuration`). Đã chạy lại toàn bộ migration và 130 test SQL trên Postgres tạm: đạt. **Đã đẩy lên Supabase ngày 2/1/2027 theo yêu cầu chủ dự án (kiểm tra trực tiếp bảng `GameCuration` trên kho thật: hàng đã có đúng các giá trị của migration).**
 - `tests/player/glass-story.test.ts`: chín ô, mã mảnh, lời kể không chương câu, điểm chỉ từ việc ghép, bản lưu được kiểm trước khi dùng.
 - Chromium giả lập 390×844, 360×640 và 900×600: ghép trọn chín ô bằng cả kéo thả lẫn chạm, thả sai không được nhận, không lỗi, không cuộn. Đo: 29 kB, 60 khung hình/giây.
 - **Chưa thử:** iPhone và Android thật, Safari; chưa so cạnh game ghép hình đứng đầu Poki/CrazyGames (cổng 2).
