@@ -6,6 +6,12 @@ Chủ dự án, 2/1/2027: gửi lại video "Tóm Tắt Toàn Bộ Cuộc Đời
 
 Người soạn vẫn chưa xem được video (YouTube chặn công cụ). Game không dùng lời, hình hay bố cục của video: câu chuyện lấy từ bốn sách Tin Mừng, lời và hình tự làm. Tên game do người soạn đặt, chủ dự án chưa duyệt.
 
+## Bài hướng dẫn
+
+Bài Viết từ Chip `/news/share-bread-guide` (02/01/2027): cách chơi viết từ lượt chơi thật đợt đầu bằng Playwright (chia xong đợt 1 được 971 điểm; ảnh "đang chia" trong bài chụp khi còn 8 nhóm), kèm ba ảnh game thật (đang chia, chia xong hiện câu kể đợt, trang đầu) ở `docs/nghiep-vu/anh/share-bread/` và ảnh chia sẻ tạo bằng `tools/news/build-images.mjs` (ảnh chia sẻ làm lại bằng trình duyệt sẵn có). Bài ghi rõ lời kể chờ người am hiểu kiểm định và Chip không xuất hiện trong game.
+
+Wiki Khoa Trò chơi `/wiki/games/g9k-share-bread` (02/01/2027): trang tra cứu đầy đủ cách chơi mười đợt, câu kể của từng đợt, cách tính điểm (50 mỗi nhóm cộng tối đa 50 nếu đưa sớm trong 6 giây) và phần thu mười hai giỏ cuối; một liên kết tới mốc 36:56 trong video tóm tắt của kênh Ánh Sáng Lời Ngài, đúng đoạn năm chiếc bánh. Trang wiki dẫn sang bài hướng dẫn bằng `newsSlugs`, liên kết trang Kính Màu và Chia Phần, và ghi nguồn video, sách đọc kèm 9K Highlights, mã nguồn 9K Highlights.
+
 ## 1. Cổng 1: vì sao làm game này
 
 Lý do thật: chủ dự án quyết định làm. Số liệu không đủ để nói người chơi muốn game này:
