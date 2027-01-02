@@ -8,7 +8,7 @@
     var VIEW_W = 640, VIEW_H = 450;
     var kept = C.clean(null), svg = null, boyG = null, beatEls = [], path = null, beatPts = [];
     var stage = 0, beats = [], states = [], boyPos = 40, score = 0, doneCount = 0;
-    var inRound = false, raf = null, lastT = 0, phase = 0, hinted = -1, lastHintAt = 0, stopUntil = 0, lastDoneAt = 0;
+    var inRound = false, raf = null, lastT = 0, phase = 0, walkingTo = -1, lastHintAt = 0, gateEl = null;
 
     /* ---------- âm thanh ---------- */
     var audio = null, muted = false;
@@ -30,7 +30,8 @@
     $('sound').onclick = function () { muted = !muted; try { localStorage.setItem('path-muted', muted ? '1' : '0'); } catch (e) { /* bỏ qua */ } paintSound(); };
 
     /* ---------- video các chặng ngay trong game (chủ dự án 2/1/2027): khung ngoài chỉ tải sau khi bấm,
-       mở ngay tại chỗ không hộp phủ; em bé vẫn đi tiếp khi xem, vào chặng mới hay hiện thẻ kể là video dừng ngay */
+       mở ngay tại chỗ không hộp phủ. Học theo Ô Cửa Kính (chủ dự án 2/1/2027 tối): video phát liên tục,
+       qua chặng mới hay hiện thẻ kể đều không dừng; chỉ dừng khi bấm Đóng hoặc về trang đầu */
     var VID = 'fMBshA8CVyc', vPlaying = false, vStage = -1;
     function vFacade() {
         $('vMount').innerHTML = '<button type="button" id="vFacade" aria-label="' + T('Xem video', 'Watch the video') + '"><span class="disc">▶</span></button>';
@@ -50,7 +51,10 @@
     }
     function paintChips() {
         var btns = $('vChips').children;
-        for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('playing', vPlaying && vStage === i);
+        for (var i = 0; i < btns.length; i++) {
+            btns[i].classList.toggle('playing', vPlaying && vStage === i);
+            btns[i].classList.toggle('now', i === stage);
+        }
     }
     function vLoad(s) {
         if (vPlaying && vStage === s) return;
@@ -66,7 +70,6 @@
         paintChips();
     }
     function vStop() {
-        if (!vPlaying) return;
         vPlaying = false; vStage = -1;
         $('vClose').hidden = true;
         if (inRound) vFacade(); else $('vMount').textContent = '';
@@ -108,24 +111,27 @@
                 + '</g>';
         }).join('');
         html += '<g transform="translate(' + Math.round(tPt.x - tPe.x * 64) + ' ' + Math.round(tPt.y - tPe.y * 64) + ') rotate(' + Math.round(tPt.ang + 180) + ')">' + A.teacherFigure() + '</g>';
-        html += '<g transform="translate(' + Math.round(ePt.x) + ' ' + Math.round(ePt.y) + ') rotate(' + Math.round(ePt.ang) + ')">' + A.gateEnd() + '</g>';
+        html += '<g class="gate" transform="translate(' + Math.round(ePt.x) + ' ' + Math.round(ePt.y) + ') rotate(' + Math.round(ePt.ang) + ')">' + A.gateEnd() + '</g>';
         html += '<g id="boyG">' + A.boyFigure(0) + '</g>';
         svg.innerHTML = html;
         stageEl.textContent = '';
         stageEl.appendChild(svg);
         boyG = svg.querySelector('#boyG');
         beatEls = Array.prototype.slice.call(svg.querySelectorAll('.beat'));
+        gateEl = svg.querySelector('.gate');
         applyStates();
         paintBoy(true);
     }
     function applyStates() {
+        var ni = C.nextOf(states);
         states.forEach(function (st, i) {
             var el = beatEls[i];
             if (!el) return;
             el.classList.toggle('wait', st === 0);
             el.classList.toggle('served', st === 1);
-            el.classList.toggle('missed', st === 2);
+            el.classList.toggle('next', i === ni);
         });
+        if (gateEl) gateEl.classList.toggle('next', ni === -1);
     }
     function paintBoy(force) {
         if (!path) return;
@@ -157,40 +163,61 @@
         window.G9K.save(kept, o);
     }
 
-    /* ---------- một chặng đường ---------- */
-    function actAttempt() {
-        if (!inRound || !card.hidden) return;
-        var idx = C.beatInZone(stage, states, boyPos);
-        if (idx < 0) {
-            var now = performance.now();
-            if (now - lastHintAt > 1400) { say(TEXT.approach[L]); lastHintAt = now; }
-            return;
+    /* ---------- một chặng đường: bấm các nơi theo đúng thứ tự đường đi (chủ dự án 2/1/2027 tối) ---------- */
+    function hint() {
+        var now = performance.now();
+        if (now - lastHintAt > 1200) { say(TEXT.approach[L]); lastHintAt = now; }
+    }
+    function shake(el) {
+        if (!el) return;
+        el.classList.add('nope');
+        setTimeout(function () { el.classList.remove('nope'); }, 450);
+    }
+    function tapBeat(i) {
+        if (!inRound || !card.hidden || walkingTo >= 0) return;
+        if (i === C.nextOf(states)) {
+            walkingTo = i;
+            say('');
+        } else {
+            shake(beatEls[i]);
+            tone([330], 'sine', 0.1);
+            hint();
         }
-        var pts = C.pointsFor(boyPos - beats[idx].x);
-        states[idx] = 1; score += pts; doneCount++;
-        stopUntil = performance.now() + 430; lastDoneAt = performance.now();
+    }
+    function tapGate() {
+        if (!inRound || !card.hidden || walkingTo >= 0) return;
+        if (C.nextOf(states) === -1) {
+            walkingTo = C.BEATS;
+            say('');
+        } else {
+            shake(gateEl);
+            hint();
+        }
+    }
+    function arriveMarker(i) {
+        states[i] = 1; score += C.MARKER_POINTS; doneCount++;
+        walkingTo = -1;
         applyStates(); paintFed();
         tone([640, 820]);
-        if (beatEls[idx]) {
-            var c = centre(beatEls[idx].querySelector('.prop') || beatEls[idx]);
-            burst(c.x, c.y, 9); rise(c.x, c.y - 26, '+' + pts);
+        if (beatEls[i]) {
+            var c = centre(beatEls[i].querySelector('.prop') || beatEls[i]);
+            burst(c.x, c.y, 9); rise(c.x, c.y - 26, '+' + C.MARKER_POINTS);
         }
         save(true);
-        say(TEXT.beats[stage][idx][L === 0 ? 3 : 4]);
+        say(TEXT.beats[stage][i][L === 0 ? 3 : 4]);
     }
     function step(dtMs) {
-        if (performance.now() < stopUntil) { paintBoy(false); return; }
+        if (walkingTo < 0) return;
+        var target = walkingTo === C.BEATS ? C.endX(stage) - 8 : beats[walkingTo].x;
         boyPos += C.SPEED[stage] * dtMs / 1000;
-        var missedAny = false;
-        beats.forEach(function (b, i) {
-            if (states[i] === 0 && boyPos > b.x + C.ZONE) { states[i] = 2; missedAny = true; }
-        });
-        if (missedAny) { applyStates(); paintFed(); say(TEXT.miss[L]); save(true); }
-        var nextIdx = -1, i;
-        for (i = 0; i < beats.length; i++) if (states[i] === 0) { nextIdx = i; break; }
-        if (nextIdx >= 0 && hinted !== nextIdx && performance.now() - lastDoneAt > 2200 && boyPos > beats[nextIdx].x - 330) { hinted = nextIdx; say(TEXT.approach[L]); }
+        if (boyPos >= target) {
+            boyPos = target;
+            paintBoy(true);
+            if (walkingTo === C.BEATS) { walkingTo = -1; finishStage(); }
+            else arriveMarker(walkingTo);
+            return;
+        }
         paintBoy(false);
-        if (boyPos >= C.endX(stage)) { boyPos = C.endX(stage); paintBoy(true); finishStage(); }
     }
     function tick(ts) {
         if (!inRound) return;
@@ -200,21 +227,21 @@
         raf = requestAnimationFrame(tick);
     }
     function startStage(s, resume) {
-        vStop();
         stage = s;
         beats = C.beatsOf(s);
         states = resume ? resume.st.slice() : beats.map(function () { return 0; });
         boyPos = resume ? resume.x : 40;
         score = resume ? resume.sc : 0;
         doneCount = states.filter(function (v) { return v === 1; }).length;
-        hinted = -1; phase = 0; stopUntil = 0; lastDoneAt = 0;
+        walkingTo = -1; phase = 0;
         buildStage(s);
         card.hidden = true;
         $('homebar').hidden = true;
         $('vChips').hidden = true;
         fedBox.hidden = false; dots.hidden = false; $('back').hidden = false;
         $('vTitle').textContent = T('Nghe kể: ', 'Hear: ') + TEXT.name[s][L];
-        vFacade();
+        if (!vPlaying) vFacade();
+        paintChips();
         paintDots(); paintFed();
         say(resume ? T('Đi tiếp nào.', 'Walk on.') : TEXT.approach[L]);
         inRound = true;
@@ -241,7 +268,6 @@
 
     /* ---------- thẻ lời kể ---------- */
     function show(head, story, points, button, then, from) {
-        vStop();
         card.hidden = false;
         $('from').textContent = from || T('Theo sách Tin Mừng', 'As the Gospels tell');
         $('head').textContent = head; $('story').textContent = story; $('points').textContent = points; $('points').hidden = !points;
@@ -279,7 +305,7 @@
         $('vChips').hidden = false;
         fedBox.hidden = true; dots.hidden = true; $('back').hidden = true;
         $('vTitle').textContent = T('Nghe kể tám chặng đường', 'Hear the eight stages told');
-        $('vMount').textContent = '';
+        vStop();
         paintMap();
         var all = kept.done >= C.STAGES && !kept.now;
         show(T('8 Chặng Đường Bánh Thánh', '8 Stages of the Holy Bread Road'), TEXT.intro[L],
@@ -300,10 +326,20 @@
         $('ask').hidden = false; $('askNo').focus();
     };
     $('askNo').onclick = function () { $('ask').hidden = true; };
-    $('askYes').onclick = function () { $('ask').hidden = true; kept = C.clean({ best: kept.best }); var o = {}; o.progress = kept.done; window.G9K.save(kept, o); home(); };
-    stageEl.addEventListener('pointerdown', function (e) { if (!e.target.closest('button')) actAttempt(); });
+    $('askYes').onclick = function () { $('ask').hidden = true; kept = C.clean({ v: 3, best: kept.best }); var o = {}; o.progress = kept.done; window.G9K.save(kept, o); home(); };
+    stageEl.addEventListener('pointerdown', function (e) {
+        if (e.target.closest('button')) return;
+        if (walkingTo >= 0) return;
+        var b = e.target.closest('.beat');
+        if (b) { tapBeat(Number(b.getAttribute('data-i'))); return; }
+        if (e.target.closest('.gate')) { tapGate(); return; }
+        if (inRound && card.hidden) hint();
+    });
     document.addEventListener('keydown', function (e) {
-        if (e.code === 'Space' && inRound && card.hidden) { e.preventDefault(); actAttempt(); }
+        if (e.code !== 'Space' || !inRound || !card.hidden) return;
+        e.preventDefault();
+        var ni = C.nextOf(states);
+        if (ni >= 0) tapBeat(ni); else tapGate();
     });
 
     document.title = T('8 Chặng Đường Bánh Thánh', '8 Stages of the Holy Bread Road');

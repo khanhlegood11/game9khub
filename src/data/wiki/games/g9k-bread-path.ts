@@ -6,8 +6,8 @@ export default {
     text: {
         vi: {
             title: '8 Chặng Đường Bánh Thánh: đi cùng em bé qua tám nơi của câu chuyện',
-            summary: 'Em bé đi trên bản đồ của tám nơi câu chuyện diễn ra; chạm màn hình khi em tới gần mốc chuyện để dừng nghe kể, càng giữa vòng điểm càng cao.',
-            body: `8 Chặng Đường Bánh Thánh là game đi đường cùng một em bé xách giỏ bánh. Mỗi chặng là một bản đồ hai chiều nhìn từ trên của nơi câu chuyện diễn ra: làng Na-da-rét lúc tảng sáng, đêm Bê-lem đầy sao, bờ sông Gio-đan, đường lên núi đá, thành phố có tường bao quanh, và bờ hồ lúc tảng sáng của ngày thứ nhất. Em bé tự bước theo đường mòn quanh co trên bản đồ; người chơi đi cùng em, canh đúng lúc em tới gần một mốc chuyện ven đường rồi chạm màn hình, để em dừng lại xem chuyện một lát.
+            summary: 'Em bé đứng chờ trên bản đồ của tám nơi câu chuyện; bấm các mốc chuyện theo đúng thứ tự đường đi để em lần lượt tới từng nơi và nghe kể.',
+            body: `8 Chặng Đường Bánh Thánh là game đi đường cùng một em bé xách giỏ bánh. Mỗi chặng là một bản đồ hai chiều nhìn từ trên của nơi câu chuyện diễn ra: làng Na-da-rét lúc tảng sáng, đêm Bê-lem đầy sao, bờ sông Gio-đan, đường lên núi đá, thành phố có tường bao quanh, và bờ hồ lúc tảng sáng của ngày thứ nhất. Em bé đứng chờ ở đầu đường mòn; người chơi bấm vào mốc chuyện tiếp theo ven đường — đúng thứ tự em sẽ đi qua — em đi tới mốc đó, dừng lại và hiện một câu kể ngắn cho đọc.
 
 Bánh là sợi đi suốt tám chặng. Bê-lem có nghĩa là Nhà Bánh, nơi hài nhi nằm trong máng cỏ, ở mốc [07:06](https://www.youtube.com/watch?v=fMBshA8CVyc&t=426s) của video tóm tắt cùng câu chuyện. Trên đồi Ga-li-lê, năm chiếc bánh và hai con cá hóa ra đủ cho đám đông ăn no, ở mốc [36:56](https://www.youtube.com/watch?v=fMBshA8CVyc&t=2216s). Buổi tối cuối cùng trong thành Giê-ru-sa-lem, bánh được bẻ ra cùng các bạn hữu, ở mốc [53:10](https://www.youtube.com/watch?v=fMBshA8CVyc&t=3190s); và lúc tảng sáng ngày thứ nhất, bánh lại được bẻ bên bếp lửa bờ hồ trên đường Em-mau. Game mời mọi người chơi: không câu hỏi đố, điểm chỉ tính cho những lần dừng xem chuyện, và Chip không xuất hiện trong game — người đi cùng em bé chính là bạn.
 
@@ -17,29 +17,29 @@ Trang wiki này dành cho người muốn biết trước cách đi và cách d�
 
 Ở trang đầu, bản đồ của chặng sắp tới hiện bên trái, bên phải là thẻ kể chuyện dưới dòng nhỏ “Theo sách Tin Mừng”: tên game, một đoạn mở đầu và nút lớn ở giữa thẻ. Dưới thẻ là bản đồ tám mốc chặng: mốc đầu đã mở, mốc sau khóa tới khi xong chặng trước; mốc đã xong chơi lại được, mốc hiện tại nhấp nháy. Nút lớn nói rõ việc cần làm: chưa chơi là “Bắt đầu”; đã xong vài chặng là “Chặng N” kèm tên chặng sắp tới; đang đi dở một chặng là “Đi tiếp”; đi đủ tám chặng là “Đi lại từ đầu”, kèm dòng tổng điểm cao nhất tám chặng. Khi đã có tiến trình, dưới nút chính hiện thêm “Đi lại từ đầu”: bấm vào sẽ hỏi xác nhận, các chặng đã xong về không nhưng điểm cao nhất của từng chặng vẫn giữ nguyên. Dưới bản đồ là hàng tám nút “Nghe kể tám chặng đường”, mỗi nút mở đúng đoạn video của một chặng.
 
-Vào một chặng, em bé tự đi theo đường mòn quanh co và khung cảnh bám theo em; người chơi không lái em. Ven đường, luân phiên hai bên, có bốn mốc chuyện của chặng đó: nhà, giếng, máng cỏ, chum nước… mỗi mốc có hình vẽ riêng, tên ngắn và một vòng sáng xanh nhạt bao quanh. Trên bản đồ có ghi tên làng hay nơi chặng diễn ra ở đầu đường; cuối đường là cổng chặng, nơi người thầy áo trắng đứng chờ. Góc trên hiện “Chặng N: x/4 nơi đã tới” kèm một hàng tám đoạn cho tám chặng. Dừng lại xem chuyện chỉ có một nhịp:
+Vào một chặng, em bé đứng chờ ở đầu đường mòn và khung cảnh bám theo em; người chơi không lái em. Ven đường, luân phiên hai bên, có bốn mốc chuyện của chặng đó: nhà, giếng, máng cỏ, chum nước… mỗi mốc có hình vẽ riêng, tên ngắn và một vòng sáng bao quanh; mốc cần bấm tới có vòng sáng nhấp nháy nổi bật hơn hẳn. Trên bản đồ có ghi tên làng hay nơi chặng diễn ra ở đầu đường; cuối đường là cổng chặng, nơi người thầy áo trắng đứng chờ. Góc trên hiện “Chặng N: x/4 nơi đã tới” kèm một hàng tám đoạn cho tám chặng. Việc đi chỉ có một nhịp:
 
-- **Chạm đúng lúc vào vòng:** chạm màn hình, hoặc bấm phím cách, khi em bé đang ở trong vòng sáng quanh mốc chuyện. Em dừng lại một lát, hạt sáng bắn ra, số điểm bay lên, và một câu kể ngắn của mốc đó hiện dưới khung cảnh để đọc.
+- **Bấm mốc tiếp theo theo đúng thứ tự:** chạm vào mốc chuyện cần tới (mốc có vòng sáng nhấp nháy nổi bật), hoặc bấm phím cách. Em bé đi tới mốc đó, dừng lại một lát, hạt sáng bắn ra, 100 điểm bay lên, và một câu kể ngắn của mốc hiện dưới khung cảnh để đọc. Bấm nhầm mốc khác thì em đứng yên tại chỗ, game nhắc bấm mốc tiếp theo.
 
-Điểm của một lần dừng là 50 cho việc tới mốc, cộng tối đa 50 điểm theo độ giữa vòng: dừng ngay giữa vòng được 100 điểm, ở mép vòng vẫn được 50 điểm gốc. Chạm ngoài vòng thì không có gì xảy ra, em bé cứ đi tiếp. Đi qua mốc mà chưa dừng thì vòng của mốc xám lại ở phía sau, không trừ điểm; chơi lại chặng để tới đủ bốn mốc.
+Mỗi mốc tới đúng thứ tự được 100 điểm; bốn mốc cộng lại là 400 điểm tối đa của một chặng. Em bé không tự đi đoạn nào: em chỉ đi khi người chơi bấm mốc tiếp theo. Tới đủ bốn mốc, cổng cuối chặng nhấp nháy — bấm vào cổng để em đi tới và kết thúc chặng. Bấm sai mốc không mất điểm nào; chơi lại chặng vẫn đạt tối đa 400 điểm nếu bấm đúng thứ tự cả bốn mốc và cổng.
 
 Đi hết đường mòn, em bé tới cổng cuối chặng. Thẻ kể hiện ra với một câu kể của chặng dưới dòng “Theo sách Tin Mừng”, kèm “Điểm: … · x/4 nơi đã tới” và nút “Chặng tiếp theo”. Xong chặng tám, thẻ cuối hiện câu kết thay cho câu kể của chặng: “Đi hết tám chặng đường, người cuối cùng bên bờ hồ cũng có phần của mình.”, kèm nút “Xong” để quay về trang đầu.
 
-Ngay dưới khung cảnh có khu nghe kể của chặng hiện tại: bấm nút phát là video mở ngay tại chỗ, đúng đoạn kể của chặng đó, từ mốc 04:19 của chặng một tới 1:14:23 của chặng tám. Đang đi dở mở video xem thì em bé vẫn bước tiếp như thường, các mốc vẫn lần lượt hiện vòng sáng bình thường; bắt đầu chặng mới hoặc mở thẻ kể là video dừng ngay. Tám nút ở trang đầu và thẻ video ở cột phải trang chơi mở cùng tám đoạn này.
+Ngay dưới khung cảnh có khu nghe kể của chặng hiện tại: bấm nút phát là video mở ngay tại chỗ, đúng đoạn kể của chặng đó, từ mốc 04:19 của chặng một tới 1:14:23 của chặng tám. Đang đi dở mở video xem thì em bé vẫn đi tiếp như thường mỗi khi bấm mốc; video phát liền không dừng khi qua chặng mới hay khi thẻ kể hiện ra — giống game Ô Cửa Kính — chỉ dừng khi bấm nút Đóng ở khung video hoặc quay về trang đầu. Tám nút ở trang đầu và thẻ video ở cột phải trang chơi mở cùng tám đoạn này.
 
 Tiến trình tự lưu trên máy: số chặng đã xong, điểm cao nhất từng chặng — tổng cao nhất tám chặng tối đa 3.200 điểm — và chặng đang đi dở gồm vị trí em bé và trạng thái từng mốc chuyện. Tắt đi mở lại bấm “Đi tiếp” là đi tiếp đúng chỗ cũ. Nút mũi tên ở góc trên đưa về trang đầu bất cứ lúc nào, chặng đang đi dở vẫn được lưu. Nút loa ở góc trên tắt mở tiếng chuông nhẹ và tiếng dừng chân.
 
 ## Tám chặng
 
-Tám chặng mở lần lượt theo thứ tự dưới đây; tốc độ đi của em bé tăng dần từ chặng một tới chặng bảy rồi chậm lại ở chặng tám, nên canh vòng sáng càng về cuối càng phải tỉnh táo. Mỗi chặng xong hiện một câu kể ngắn dưới dòng “Theo sách Tin Mừng” (chặng cuối hiện câu kết như trên).
+Tám chặng mở lần lượt theo thứ tự dưới đây; tốc độ em bé đi giữa các mốc tăng dần từ chặng một tới chặng bảy rồi chậm lại ở chặng tám. Mỗi chặng xong hiện một câu kể ngắn dưới dòng “Theo sách Tin Mừng” (chặng cuối hiện câu kết như trên).
 
 ### Chặng 1 · Truyền Tin ở Na-da-rét
 
-Bản đồ làng Na-da-rét lúc tảng sáng với bốn mốc chuyện ven đường: Nhà của Maria, Lời chào vui, Giếng làng và Cổng làng. Đây là chặng chậm nhất để quen nhịp: chờ em vào vòng sáng quanh mốc rồi chạm, đọc câu kể ngắn của mốc. Câu kể sau chặng: “Ở Na-da-rét, lời chào vui được gửi tới một người mẹ trẻ: một hài nhi sẽ chào đời. Từ đó, con đường bắt đầu.” Đoạn video của chặng mở đầu ở mốc [04:19](https://www.youtube.com/watch?v=fMBshA8CVyc&t=259s).
+Bản đồ làng Na-da-rét lúc tảng sáng với bốn mốc chuyện ven đường: Nhà của Maria, Lời chào vui, Giếng làng và Cổng làng. Đây là chặng chậm nhất để quen nhịp: bấm mốc Nhà của Maria trước tiên, đọc câu kể ngắn của mốc, rồi lần lượt tới ba mốc còn lại. Câu kể sau chặng: “Ở Na-da-rét, lời chào vui được gửi tới một người mẹ trẻ: một hài nhi sẽ chào đời. Từ đó, con đường bắt đầu.” Đoạn video của chặng mở đầu ở mốc [04:19](https://www.youtube.com/watch?v=fMBshA8CVyc&t=259s).
 
 ### Chặng 2 · Đêm Bê-lem, Nhà Bánh
 
-Bản đồ đêm tối đầy sao với bốn mốc: Nhà trọ, Máng cỏ, Ngôi sao lớn và Người chăn chiên. Tên Bê-lem có nghĩa là Nhà Bánh, và câu kể sau chặng nhắc đúng điều đó: “Đêm ấy ở Bê-lem, thành có nghĩa là Nhà Bánh, hài nhi chào đời và nằm trong máng cỏ; người chăn chiên tìm tới xem trước tiên.” Dừng ở mốc Máng cỏ, câu kể ngắn nói về hài nhi nằm trong máng cỏ ở chuồng chiên đầu làng. Đoạn video mở đầu ở mốc [07:06](https://www.youtube.com/watch?v=fMBshA8CVyc&t=426s).
+Bản đồ đêm tối đầy sao với bốn mốc: Nhà trọ, Máng cỏ, Ngôi sao lớn và Người chăn chiên. Tên Bê-lem có nghĩa là Nhà Bánh, và câu kể sau chặng nhắc đúng điều đó: “Đêm ấy ở Bê-lem, thành có nghĩa là Nhà Bánh, hài nhi chào đời và nằm trong máng cỏ; người chăn chiên tìm tới xem trước tiên.” Bấm mốc Máng cỏ, câu kể ngắn nói về hài nhi nằm trong máng cỏ ở chuồng chiên đầu làng. Đoạn video mở đầu ở mốc [07:06](https://www.youtube.com/watch?v=fMBshA8CVyc&t=426s).
 
 ### Chặng 3 · Ba mươi năm ở Na-da-rét
 
@@ -67,42 +67,42 @@ Bản đồ tảng sáng với bốn mốc: Mộ đá trống, Đường Em-mau,
 
 ## Bốn mốc chuyện trong mỗi chặng
 
-Mỗi chặng có đúng bốn mốc chuyện ven đường, luân phiên bên trái và bên phải đường mòn, và đó là những nơi, những sự kiện thật của chặng đó trong câu chuyện: ở chặng Bê-lem là nhà trọ, máng cỏ, ngôi sao và người chăn chiên; ở chặng phép Rửa là bờ sông, dòng nước chịu phép rửa, chim bồ câu và sa mạc; ở chặng cuối là mộ đá trống, đường Em-mau, bờ hồ tảng sáng và bếp lửa bên hồ. Tới gần mốc nào, chạm đúng lúc em bé vào vòng sáng thì em dừng lại, hiện một câu kể ngắn của đúng mốc ấy. Đi qua mốc mà chưa dừng thì mốc đó xám lại, không mất điểm nào khác; chơi lại chặng để tới đủ bốn mốc và nâng điểm cao nhất.
+Mỗi chặng có đúng bốn mốc chuyện ven đường, luân phiên bên trái và bên phải đường mòn, và đó là những nơi, những sự kiện thật của chặng đó trong câu chuyện: ở chặng Bê-lem là nhà trọ, máng cỏ, ngôi sao và người chăn chiên; ở chặng phép Rửa là bờ sông, dòng nước chịu phép rửa, chim bồ câu và sa mạc; ở chặng cuối là mộ đá trống, đường Em-mau, bờ hồ tảng sáng và bếp lửa bên hồ. Người chơi bấm các mốc theo đúng thứ tự đường mòn; em bé đi tới mốc vừa bấm, dừng lại và hiện một câu kể ngắn của đúng mốc ấy, 100 điểm cho mỗi mốc. Bấm sai thứ tự thì em đứng yên, game nhắc bấm mốc tiếp theo; không mất điểm nào. Tới đủ bốn mốc, bấm cổng cuối chặng để kết thúc chặng và nâng điểm cao nhất.
 
 ## Mẹo đi đường
 
-- **Chạm ngay khi em vừa vào vòng.** Mép vòng đã được trọn 50 điểm gốc; càng gần giữa vòng phần thưởng càng cao tới 100 điểm. Vòng đi qua rất nhanh ở các chặng cuối, chờ đúng giữa vòng dễ trượt cả lần dừng.
-- **Đọc hướng đi trước khi em tới mốc.** Đường mòn quanh co đổi hướng liên tục; em bé quay mặt theo hướng đi, và mốc chuyện nằm lệch sang một bên đường, nên nhìn trước vòng sáng ở phía nào để canh nhịp chạm.
-- **Nghe câu kể của mốc sau khi dừng.** Mỗi mốc hiện một câu ngắn dưới khung cảnh; đi qua bốn mốc là đọc được bốn lát cắt nhỏ của chặng, rồi thẻ cuối kể lại chặng bằng một câu dài hơn.
-- **Bỏ lỡ một mốc không mất gì.** Mốc ấy chỉ xám lại ở phía sau; chơi lại chặng để tới đủ cả bốn mốc và nâng điểm cao nhất.
-- **Xem video giữa chặng, em vẫn đi tiếp.** Mở đoạn kể dưới khung cảnh thì em bé vẫn bước và vòng sáng vẫn hiện quanh các mốc như thường; bắt đầu chặng mới hoặc mở thẻ kể là video dừng ngay.
+- **Bấm mốc có vòng nhấp nháy nổi bật.** Các mốc chưa tới lượt chỉ hiện vòng thường; mốc tiếp theo nhấp nháy mạnh, và cổng cuối chặng cũng nhấp nháy khi đã tới đủ bốn mốc. Cứ bấm mốc đang nhấp nháy là đi đúng thứ tự.
+- **Đọc đường mòn trước khi bấm.** Đường quanh co đổi hướng liên tục và mốc chuyện nằm lệch sang một bên đường; nhìn quanh em để tìm vòng sáng nhấp nháy của mốc tiếp theo, dù mốc đó đang ở ngoài khung nhìn thì bấm phím cách cũng tới được.
+- **Nghe câu kể của mốc sau khi dừng.** Mỗi mốc hiện một câu ngắn dưới khung cảnh khi em tới nơi; đi qua bốn mốc là đọc được bốn lát cắt nhỏ của chặng, rồi thẻ cuối kể lại chặng bằng một câu dài hơn.
+- **Bấm sai thứ tự không mất gì.** Em bé đứng yên và game nhắc bấm mốc tiếp theo; không trừ điểm nào. Chơi lại chặng để bấm lại từ đầu nếu muốn.
+- **Xem video giữa chặng, em vẫn đi tiếp.** Mở đoạn kể dưới khung cảnh thì video phát liền qua cả chặng mới và thẻ kể, giống game Ô Cửa Kính; chỉ dừng khi bấm nút Đóng ở khung video hoặc quay về trang đầu.
 
 ## Câu hỏi thường gặp
 
-**Điểm tính thế nào?** Mỗi lần dừng đúng một mốc chuyện được 50 điểm gốc, cộng tối đa 50 điểm theo độ giữa vòng sáng: giữa vòng trọn 100 điểm, mép vòng 50 điểm. Một chặng tối đa 400 điểm — bốn mốc nhân 100 — và tổng cao nhất tám chặng là 3.200 điểm theo điểm cao nhất từng chặng.
+**Điểm tính thế nào?** Mỗi mốc tới đúng thứ tự được 100 điểm. Một chặng tối đa 400 điểm — bốn mốc nhân 100 — và tổng cao nhất tám chặng là 3.200 điểm theo điểm cao nhất từng chặng.
 
-**Chạm ngoài vòng có sao không?** Không có gì xảy ra: em bé cứ đi tiếp. Chỉ khi chạm đúng lúc em ở trong vòng sáng quanh mốc chuyện, em mới dừng lại xem chuyện.
+**Bấm sai thứ tự có sao không?** Em bé đứng yên tại chỗ và game nhắc bấm mốc tiếp theo; không trừ điểm. Em chỉ đi khi bấm đúng mốc có vòng sáng nhấp nháy nổi bật.
 
-**Đi qua một mốc thì sao?** Mốc ấy xám lại ở phía sau và lần dừng đó không có điểm; không trừ điểm nào khác. Chơi lại chặng để tới đủ bốn mốc và lấy điểm cao nhất mới.
+**Em bé có tự đi không?** Không. Em đứng chờ ở mốc vừa tới (hoặc ở đầu đường) cho tới khi người chơi bấm mốc tiếp theo; phím cách cũng bấm thay cho cú chạm. Tới đủ bốn mốc, bấm cổng cuối chặng nhấp nháy để đi hết chặng.
 
-**Vì sao mỗi chặng có đúng bốn mốc?** Bốn mốc là bốn nơi, sự kiện tiêu biểu của chặng đó trong câu chuyện, xếp dọc đường mòn của bản đồ chặng: ví dụ chặng tiệc cưới Ca-na và hóa bánh có chum nước, bàn tiệc cưới, đồi Ga-li-lê và giỏ bánh của em bé. Chạm đúng lúc tới gần mốc thì em dừng lại đọc một câu kể ngắn của mốc ấy.
+**Vì sao mỗi chặng có đúng bốn mốc?** Bốn mốc là bốn nơi, sự kiện tiêu biểu của chặng đó trong câu chuyện, xếp dọc đường mòn của bản đồ chặng: ví dụ chặng tiệc cưới Ca-na và hóa bánh có chum nước, bàn tiệc cưới, đồi Ga-li-lê và giỏ bánh của em bé. Bấm đúng thứ tự thì em đi tới mốc và dừng lại đọc một câu kể ngắn của mốc ấy.
 
 **Chơi dở thì có mất tiến trình không?** Không. Chặng đang đi dở tự lưu vị trí em bé và trạng thái từng mốc chuyện; mở lại game bấm “Đi tiếp” là đi tiếp đúng chỗ cũ. Nút mũi tên ở góc trên đưa về trang đầu bất cứ lúc nào.
 
 **“Đi lại từ đầu” có làm mất điểm cao nhất không?** Không. Nút này đưa số chặng đã xong về không để chơi lại từ đầu, như thông báo xác nhận trong game; điểm cao nhất của từng chặng vẫn giữ nguyên.
 
-**Mở video giữa chặng có dừng em bé không?** Không. Em bé vẫn đi tiếp và các mốc vẫn hiện vòng sáng như thường; đây là cách hai game kể chuyện trước đã sửa theo góp ý của chủ dự án. Bắt đầu chặng mới hoặc mở thẻ kể là video dừng ngay. Trang đầu có đủ tám nút của tám chặng, và thẻ ở cột phải trang chơi cũng chia theo tám chặng như vậy.
+**Mở video giữa chặng có dừng em bé không?** Không. Em bé vẫn đi mỗi khi bấm mốc; video còn phát liền qua chặng mới và qua cả thẻ kể của chặng vừa xong, giống game Ô Cửa Kính. Chỉ khi bấm nút Đóng ở khung video hoặc quay về trang đầu, video mới dừng. Trang đầu có đủ tám nút của tám chặng, và thẻ ở cột phải trang chơi cũng chia theo tám chặng như vậy.
 
 **Game có hỏi về chuyện kể không?** Không. Câu kể hiện ra để đọc sau mỗi mốc và sau mỗi chặng; game không đố, không chấm hiểu biết hay đức tin, và điểm chỉ từ việc dừng lại đúng mốc chuyện. Lời kể hiện ở dạng chưa được người am hiểu kiểm định — Tiến sĩ của dự án sẽ xem lại sau.
 
 **Chip có xuất hiện trong game này không?** Không. Chip là linh vật dẫn chuyện ở các trang như wiki này; trong game, bạn đi cùng em bé mang giỏ và tự tay canh những lần dừng xem chuyện.
 `,
-            infobox: { 'Chế độ': '1 người', 'Chặng': '8 chặng, mỗi chặng một bản đồ riêng với bốn mốc chuyện', 'Cách dừng': 'Chạm khi em bé vào vòng sáng quanh mốc chuyện', 'Điểm': '50 mỗi mốc, cộng tối đa 50 theo độ giữa vòng', 'Thời gian': 'Mỗi chặng độ nửa phút, cả tám chặng độ vài phút' },
+            infobox: { 'Chế độ': '1 người', 'Chặng': '8 chặng, mỗi chặng một bản đồ riêng với bốn mốc chuyện', 'Cách đi': 'Bấm mốc chuyện theo đúng thứ tự đường đi', 'Điểm': '100 mỗi mốc tới đúng thứ tự', 'Thời gian': 'Mỗi chặng độ nửa phút, cả tám chặng độ vài phút' },
         },
         en: {
             title: 'Eight Stages of the Holy Bread Road: walking with the boy through eight places of the story',
-            summary: 'The boy walks a map of each of the eight places where the story happens; tap as he nears a story marker to stop and hear its moment, central stops score most.',
-            body: `Eight Stages of the Holy Bread Road is a walking game alongside a little boy carrying a basket of bread. Each stage is its own two-dimensional map seen from above, of the place where its part of the story happens: Nazareth village at dawn, the starry Bethlehem night, the River Jordan bank, a rocky mountain road, a walled city, and the lakeshore at dawn on the first day. The boy walks the winding path of the map by himself; the player walks with him, watching for the moment he comes near a story marker at the roadside and tapping so he stops to look at the moment.
+            summary: 'The boy waits on a map of each story place; tap the story markers in road order so he walks from place to place and hears each moment.',
+            body: `Eight Stages of the Holy Bread Road is a walking game alongside a little boy carrying a basket of bread. Each stage is its own two-dimensional map seen from above, of the place where its part of the story happens: Nazareth village at dawn, the starry Bethlehem night, the River Jordan bank, a rocky mountain road, a walled city, and the lakeshore at dawn on the first day. The boy waits at the head of the path; the player taps the next story marker at the roadside — in the order he will pass them — and he walks to that marker, stops, and shows a short telling line to read.
 
 Bread is the thread through all eight stages. Bethlehem means House of Bread, where the child lay in a manger, at [07:06](https://www.youtube.com/watch?v=fMBshA8CVyc&t=426s) in the summary video of the same story. On a Galilean hill, five loaves and two fish turned out to be enough for a crowd to eat their fill, at [36:56](https://www.youtube.com/watch?v=fMBshA8CVyc&t=2216s). On the last evening in Jerusalem, bread was broken with his friends, at [53:10](https://www.youtube.com/watch?v=fMBshA8CVyc&t=3190s); and at dawn on the first day, bread was broken again by a lakeshore fire on the Emmaus road. The game invites everyone: there are no quiz questions, points come only from stopping at the story markers, and Chip does not appear inside the game — the one walking with the boy is you.
 
@@ -112,29 +112,29 @@ This wiki page is for players who want to know how the walking and stopping work
 
 On the home screen, the map of the upcoming stage sits on the left and a telling card on the right under the small line “As the Gospels tell”: the game title, a short opening, and a big button. Below the card sits a map of eight stage stops: the first is open, each next one locked until the stage before it is finished; finished stages can be replayed, and the current stop pulses. The big button says what to do next: “Start” before the first game, “Stage N” with the next stage's name after a few stages are done, “Continue” when a stage is half walked, and “Walk again” once all eight stages are finished, with a line showing your best total across the stages. Once there is progress, a “Start over” button sits below the main one; it asks for confirmation, sends finished stages back to zero, and keeps your best score for every stage. Under the map are eight listen buttons, “Hear the eight stages told”, each opening at one stage's stretch of the video.
 
-Enter a stage and the boy walks the winding path by himself while the view follows him; nobody steers him. At the roadside, by turns on the left and right, stand the stage's four story markers: a house, a well, a manger, water jars — each with its own drawing, a short name, and a pale glowing ring around it. The place's name stands written at the start of the path, and at the far end waits the stage gate where the teacher in white stands. The top corner shows “Stage N: x/4 places visited” beside a row of eight segments for the eight stages. Stopping to look has a single beat:
+Enter a stage and the boy waits at the head of the path while the view follows him; nobody steers him. At the roadside, by turns on the left and right, stand the stage's four story markers: a house, a well, a manger, water jars — each with its own drawing, a short name, and a ring around it; the marker to tap next pulses far more brightly than the rest. The place's name stands written at the start of the path, and at the far end waits the stage gate where the teacher in white stands. The top corner shows “Stage N: x/4 places visited” beside a row of eight segments for the eight stages. Walking has a single beat:
 
-- **Tap into the ring at the right moment:** tap the screen, or press the space bar, while the boy is inside the glowing ring around a story marker. He stops a while, sparks fly, the points float up, and a short telling line of that marker appears under the scene to read.
+- **Tap the next marker in order:** tap the story marker to visit next (the one whose ring pulses brightly), or press the space bar. The boy walks to that marker, stops a while, sparks fly, 100 points float up, and a short telling line of the marker appears under the scene to read. Tap a wrong marker and he stays put while the game reminds you of the next one.
 
-One stop scores 50 points for reaching the marker, plus up to 50 more by how central the stop was: dead centre earns 100 points, the ring's edge still earns the base 50. Tapping outside the ring does nothing, and the boy walks on. Walk past a marker without stopping and its ring greys behind you; no points are deducted, and replaying the stage reaches all four markers.
+Each marker reached in the right order scores 100 points; four markers make a stage's 400 maximum. The boy never walks a stretch on his own: he walks only when the player taps the next marker. With all four reached, the far gate pulses — tap it so he walks there and ends the stage. Tapping a wrong marker loses nothing; replaying a stage still reaches the 400 maximum with the right order of four markers and the gate.
 
 Walk to the end of the path and the boy reaches the far gate of the stage. A telling card appears with one telling sentence of the stage under “As the Gospels tell”, a “Score: … · x/4 places visited” line, and a “Next stage” button. After stage eight, the last card shows the closing telling instead of the stage's sentence: “At the end of the eight stages, the last person by the lake has a share too.”, with a “Done” button back to the home screen.
 
-Right under the scene sits the listening strip for the current stage: press play and the video opens in place, at that stage's own stretch of the telling, from 04:19 for stage one to 1:14:23 for stage eight. Open it mid-stage and the boy keeps walking as usual, the markers raising their rings as normal; starting a new stage or showing a telling card stops it at once. The eight buttons on the home screen and the card in the play page's side column open the same eight stretches.
+Right under the scene sits the listening strip for the current stage: press play and the video opens in place, at that stage's own stretch of the telling, from 04:19 for stage one to 1:14:23 for stage eight. Open it mid-stage and the boy keeps walking as usual at every tap; the video plays on without stopping across a new stage or a telling card — like the glass windows game — and stops only at the Close button on the video frame or on the way back home. The eight buttons on the home screen and the card in the play page's side column open the same eight stretches.
 
 Progress saves on your device: stages finished, the best score of each stage — at most 3,200 points across all eight — and the stage in progress, including where the boy stands and each marker's state. Close the game and press “Continue” to pick up at the same spot. The arrow button in the top corner returns to the home screen at any time, with the half-walked stage still saved. The speaker button in the top corner switches the soft chimes and stopping sounds on and off.
 
 ## The eight stages
 
-The eight stages open one after another in the order below; the boy's walking speed rises from stage one to stage seven, then eases on stage eight, so catching the ring takes a steadier eye near the end. Finishing a stage shows one short telling under “As the Gospels tell” (the last stage shows the closing telling instead, as above).
+The eight stages open one after another in the order below; the boy's walking speed between markers rises from stage one to stage seven, then eases on stage eight. Finishing a stage shows one short telling under “As the Gospels tell” (the last stage shows the closing telling instead, as above).
 
 ### Stage 1 · The Annunciation at Nazareth
 
-A map of Nazareth village at dawn, with four story markers at the roadside: Mary's house, the glad greeting, the village well, and the village gate. This is the slowest stage, made for learning the rhythm: wait for the boy to enter a marker's ring, tap, and read the marker's short telling line. The telling after the stage: “At Nazareth, glad tidings were brought to a young mother: a child would be born. From there, the road begins.” The stage's stretch of the video opens at [04:19](https://www.youtube.com/watch?v=fMBshA8CVyc&t=259s).
+A map of Nazareth village at dawn, with four story markers at the roadside: Mary's house, the glad greeting, the village well, and the village gate. This is the slowest stage, made for learning the rhythm: tap Mary's house first, read its short telling line, then visit the other three markers in turn. The telling after the stage: “At Nazareth, glad tidings were brought to a young mother: a child would be born. From there, the road begins.” The stage's stretch of the video opens at [04:19](https://www.youtube.com/watch?v=fMBshA8CVyc&t=259s).
 
 ### Stage 2 · Bethlehem Night, House of Bread
 
-A dark, starry night map with four markers: the inn, the manger, the great star, and the shepherd. Bethlehem means House of Bread, and the telling after the stage says exactly that: “That night at Bethlehem, whose name means House of Bread, the child was born and lay in a manger; shepherds came first to see.” Stopping at the manger marker shows its short line about the child lying in a manger in the village sheepfold. The stage's stretch opens at [07:06](https://www.youtube.com/watch?v=fMBshA8CVyc&t=426s).
+A dark, starry night map with four markers: the inn, the manger, the great star, and the shepherd. Bethlehem means House of Bread, and the telling after the stage says exactly that: “That night at Bethlehem, whose name means House of Bread, the child was born and lay in a manger; shepherds came first to see.” Tapping the manger marker shows its short line about the child lying in a manger in the village sheepfold. The stage's stretch opens at [07:06](https://www.youtube.com/watch?v=fMBshA8CVyc&t=426s).
 
 ### Stage 3 · Thirty Years at Nazareth
 
@@ -162,37 +162,37 @@ A dawn map with four markers: the empty rock tomb, the Emmaus road, the lakeshor
 
 ## The four story markers of each stage
 
-Every stage has exactly four story markers at the roadside, alternating left and right of the path, and they are the true places and moments of that stage in the story: at Bethlehem the inn, the manger, the star, and the shepherd; at the baptism the riverbank, the baptism water, the dove, and the desert; at the last stage the empty tomb, the Emmaus road, the dawn lakeshore, and the fire by the lake. Come near a marker and tap while the boy is inside its ring, and he stops while a short telling line of that very marker appears. Walk past unstopped and the marker greys behind you, with no other points lost; replay the stage to reach all four markers and lift its best score.
+Every stage has exactly four story markers at the roadside, alternating left and right of the path, and they are the true places and moments of that stage in the story: at Bethlehem the inn, the manger, the star, and the shepherd; at the baptism the riverbank, the baptism water, the dove, and the desert; at the last stage the empty tomb, the Emmaus road, the dawn lakeshore, and the fire by the lake. The player taps the markers in path order; the boy walks to the tapped marker, stops while a short telling line of that very marker appears, and earns 100 points per marker. Tap out of order and he stays put while the game reminds you of the next marker; nothing is lost. With all four reached, tap the far gate to end the stage and lift its best score.
 
 ## Tips for the road
 
-- **Tap as the boy enters the ring.** The edge already earns the full base 50; the nearer the centre, the closer to the maximum 100. The ring flashes past quickly in the late stages, and waiting for dead centre can miss the stop altogether.
-- **Read the turns before he nears a marker.** The winding path changes direction throughout; the boy faces along his walk, and each marker stands off to one side of the road, so look ahead to which side the ring is on and time the tap.
-- **Read the marker's line after stopping.** Each marker shows a short line under the scene; pass all four and you have read four small slices of the stage, then the last card retells the stage in one longer sentence.
-- **Missing one marker costs nothing.** It only greys behind you; replay the stage to reach all four markers and lift its best score.
-- **Watch mid-stage, the boy keeps walking.** Open the telling under the scene and he still steps along while rings still appear around the markers as usual; starting a new stage or showing a telling card stops the video at once.
+- **Tap the marker whose ring pulses brightly.** Markers not yet due show a plain ring; the next one pulses hard, and the far gate pulses once all four markers are reached. Tap the pulsing one and the order is right.
+- **Read the path before tapping.** The winding road turns throughout and each marker stands off to one side; look around the boy for the next pulsing ring — and when that marker is out of view, the space bar walks him there just the same.
+- **Read the marker's line after stopping.** Each marker shows a short line under the scene when he arrives; pass all four and you have read four small slices of the stage, then the last card retells the stage in one longer sentence.
+- **Tapping out of order costs nothing.** The boy stays put and the game reminds you of the next marker; no points are deducted. Replay the stage to tap through it again from the start.
+- **Watch mid-stage, the boy keeps walking.** Open the telling under the scene and the video plays on across the next stage and its telling card, like the glass windows game; it stops only at the Close button on the video frame or on the way back home.
 
 ## Common questions
 
-**How is the score counted?** Each stop at a story marker earns 50 base points, plus up to 50 more by how central the stop was in the glowing ring: dead centre earns the full 100, the ring's edge earns 50. A stage scores at most 400 points — four markers times 100 — and the best eight stages add up to 3,200 points.
+**How is the score counted?** Each marker reached in the right order earns 100 points. A stage scores at most 400 points — four markers times 100 — and the best eight stages add up to 3,200 points.
 
-**What happens if I tap outside the ring?** Nothing: the boy walks on. Only a tap while he is inside a story marker's glowing ring stops him to look at the moment.
+**What happens if I tap out of order?** The boy stays where he is and the game reminds you of the next marker; nothing is deducted. He walks only to the marker whose ring pulses brightly.
 
-**What happens if I walk past a marker?** That marker greys behind you and that stop earns nothing; no other points are deducted. Replay the stage to reach all four markers and take its best score.
+**Does the boy walk by himself?** No. He waits at the marker just reached (or at the path's head) until the player taps the next marker; the space bar taps in his stead. With all four reached, tap the pulsing far gate to finish the stage.
 
-**Why does every stage have exactly four markers?** The four markers are the stage's defining places and moments in the story, set along the path of that stage's map: the wedding at Cana and the loaves stage, for instance, has the water jars, the wedding table, the Galilean hill, and the boy's loaves. Tap just as he comes near one and he stops to show a short telling line of that marker.
+**Why does every stage have exactly four markers?** The four markers are the stage's defining places and moments in the story, set along the path of that stage's map: the wedding at Cana and the loaves stage, for instance, has the water jars, the wedding table, the Galilean hill, and the boy's loaves. Tap them in that order and he walks to each one to show a short telling line of that marker.
 
 **Will I lose my progress if I close the game midway?** No. The half-walked stage saves where the boy stands and each marker's state; reopen the game and press “Continue” to carry on. The arrow button in the top corner returns to the home screen at any time.
 
 **Does “Start over” erase my best scores?** No. As the game's own confirmation says, finished stages go back to zero so you can play from the start; the best score of each stage stays.
 
-**Does opening the video mid-stage stop the boy?** No. He keeps walking and the markers keep raising their rings as usual; this is how the earlier storytelling games were fixed on the owner's word. Starting a new stage or showing a telling card stops the video at once. The home screen's eight buttons and the play page's side card open the same eight stretches.
+**Does opening the video mid-stage stop the boy?** No. He keeps walking at every tap; the video even plays on across a new stage and across the finished stage's telling card, like the glass windows game. Only the Close button on the video frame or the way back home stops it. The home screen's eight buttons and the play page's side card open the same eight stretches.
 
 **Does the game ask questions about the story?** No. The telling appears to be read after each marker and each stage; the game asks nothing, marks no understanding and no belief, and points come only from stopping at the story markers. The tellings are shown as not yet checked by a knowledgeable reader — the project's scholar will review them later.
 
 **Does Chip appear in this game?** No. Chip the fox tells stories on pages like this wiki; inside the game you walk alongside the boy with the basket and time the stops yourself.
 `,
-            infobox: { Mode: '1 player', Stages: '8 stages, each its own map with four story markers', 'How to stop': 'Tap when the boy steps into the glowing ring around a story marker', Score: '50 per marker, plus up to 50 for the centre of the ring', Time: 'About half a minute per stage, a few minutes for all eight' },
+            infobox: { Mode: '1 player', Stages: '8 stages, each its own map with four story markers', 'How to walk': 'Tap the story markers in road order', Score: '100 per marker reached in order', Time: 'About half a minute per stage, a few minutes for all eight' },
         },
     },
     gameIds: ['g9k-bread-path'],

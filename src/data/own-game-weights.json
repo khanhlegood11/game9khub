@@ -398,7 +398,7 @@
     "g9k-bread-path": {
         "kb": 34,
         "webgl": false,
-        "fps": 56,
-        "slow": 1
+        "fps": 60,
+        "slow": 0
     }
 }
