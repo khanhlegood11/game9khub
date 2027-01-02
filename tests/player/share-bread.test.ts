@@ -75,7 +75,7 @@ test('the page: the SDK first, nothing from outside but the tapped video, on the
     assert.equal(game?.title, 'Năm Chiếc Bánh Hai Con Cá');
     assert.equal(game?.category, 'arcade');
     assert.doesNotMatch(`${game?.url} ${game?.image} ${game?.id}`, /jesus|christ|bible|gospel|church|easter|holy|god|loaves|miracle/i);
-    assert.match(read('docs/quy-tac/02-noi-dung-an-toan.md'), /được làm \*\*hai\*\* game tự làm[^|]*Năm Chiếc Bánh Hai Con Cá/);
+    assert.match(read('docs/quy-tac/02-noi-dung-an-toan.md'), /được làm \*\*ba\*\* game tự làm[^|]*Năm Chiếc Bánh Hai Con Cá/);
 });
 
 test('the loaves video: one tap in the game loads the segment at 36:56, and nothing before', () => {

@@ -7082,6 +7082,8 @@ const it: Catalogue = {
         "9 Vetrate Meravigliose",
     "owngame.g9k-share-bread.title":
         "Cinque Pani e Due Pesci",
+    "owngame.g9k-bread-path.title":
+        "Otto tappe della strada del pane santo",
     "ach.title":
         "Obiettivi",
     "ach.count":

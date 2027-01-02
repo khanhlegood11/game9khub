@@ -25,7 +25,8 @@ interface GameVideoCardData {
  * An owner-chosen story video for one game, in the side column under "Game giáo dục" (and under
  * "Game giống thế này" on phones): 9 Ô Kính Nhiệm Màu with the summary video's nine tellings, one
  * tap per window, and Năm Chiếc Bánh Hai Con Cá with its single loaves segment (36:56), each from
- * the game's cover. Nothing calls YouTube before a press (rule 02); the page may draw the card
+ * the game's cover, and 8 Chặng Đường Bánh Thánh with the eight stages of the same summary video.
+ * Nothing calls YouTube before a press (rule 02); the page may draw the card
  * twice (side column and phone column), so it carries no ids.
  */
 const CARDS: Record<string, GameVideoCardData> = {
@@ -58,6 +59,25 @@ const CARDS: Record<string, GameVideoCardData> = {
         },
         chapters: [
             { start: 2216, time: '36:56', vi: 'Năm chiếc bánh, hai con cá', en: 'Five loaves and two fish' },
+        ],
+    },
+    // Owner, 2/1/2027: the same summary video, split by the book's eight stages.
+    'g9k-bread-path': {
+        videoId: 'fMBshA8CVyc',
+        title: { vi: 'Nghe kể tám chặng đường bánh', en: 'Hear the eight bread stages told' },
+        line: {
+            vi: 'Video tóm tắt cùng câu chuyện của game, chia theo tám chặng. Bấm một chặng để xem ngay đoạn đó.',
+            en: "The summary video of the game's own story, split by its eight stages. Tap a stage to watch it now.",
+        },
+        chapters: [
+            { start: 259, time: '04:19', vi: '1 · Truyền Tin', en: '1 · The Annunciation' },
+            { start: 426, time: '07:06', vi: '2 · Đêm Bê-lem', en: '2 · Bethlehem Night' },
+            { start: 878, time: '14:38', vi: '3 · Ba mươi năm Na-da-rét', en: '3 · Thirty Years at Nazareth' },
+            { start: 1131, time: '18:51', vi: '4 · Phép Rửa sông Gio-đan', en: '4 · Baptism in the Jordan' },
+            { start: 1501, time: '25:01', vi: '5 · Tiệc cưới Ca-na, hóa bánh', en: '5 · Cana Wedding, the Loaves' },
+            { start: 2480, time: '41:20', vi: '6 · Xê-da-rê Phi-líp-phê', en: '6 · Caesarea Philippi' },
+            { start: 3024, time: '50:24', vi: '7 · Lễ Lá vào thành', en: '7 · Entering Jerusalem' },
+            { start: 4463, time: '1:14:23', vi: '8 · Ngày thứ nhất, Em-mau', en: '8 · The First Day, Emmaus' },
         ],
     },
 };
