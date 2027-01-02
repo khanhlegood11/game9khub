@@ -52,9 +52,9 @@ export function videoIdOf(raw: unknown): string | null {
     return isVideoId(id) ? id : null;
 }
 
-/** The player's address: YouTube's no-cookie host, no autoplay of a next video, related videos from the same channel only. */
-export const embedUrl = (videoId: string, lang: string): string =>
-    `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&playsinline=1&rel=0&hl=${encodeURIComponent(lang)}`;
+/** The player's address: YouTube's no-cookie host, no autoplay of a next video, related videos from the same channel only. `start` (seconds) is for a chapter pick on the game's own video card. */
+export const embedUrl = (videoId: string, lang: string, start = 0): string =>
+    `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&playsinline=1&rel=0&hl=${encodeURIComponent(lang)}${start > 0 ? `&start=${Math.floor(start)}` : ''}`;
 export const watchUrl = (videoId: string): string => `https://www.youtube.com/watch?v=${videoId}`;
 
 const GAME_RE = /^[A-Za-z0-9_-]{1,64}$/;
