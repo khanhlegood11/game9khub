@@ -7082,6 +7082,8 @@ const es: Catalogue = {
         "9 Vitrales Maravillosos",
     "owngame.g9k-share-bread.title":
         "Cinco Panes y Dos Peces",
+    "owngame.g9k-bread-path.title":
+        "Ocho etapas del camino del pan",
     "ach.title":
         "Logros",
     "ach.count":

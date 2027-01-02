@@ -7082,6 +7082,8 @@ const en: Catalogue = {
         "9 Wondrous Glass Windows",
     "owngame.g9k-share-bread.title":
         "Five Loaves and Two Fish",
+    "owngame.g9k-bread-path.title":
+        "Eight Stages of the Bread Road",
     "ach.title":
         "Achievements",
     "ach.count":

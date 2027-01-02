@@ -91,7 +91,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-tide-maze' in 20270202090000_own_game_tide_maze (docs/nghiep-vu/130-g-chip-me-cung.md),
  * 'g9k-color-lab' in 20270203090000_own_game_color_lab (docs/nghiep-vu/133-phong-mau-cua-chip.md),
  * 'g9k-green-village' in 20270205090000_own_game_green_village (docs/nghiep-vu/131-cham-cong-1-chip-xay-lang-xanh.md),
- * 'g9k-robot-workshop' in 20270303090000_own_game_robot_workshop (docs/nghiep-vu/142-xuong-lap-robot.md).
+ * 'g9k-robot-workshop' in 20270303090000_own_game_robot_workshop (docs/nghiep-vu/142-xuong-lap-robot.md),
+ * 'g9k-bread-path' in 20270314100000_own_game_bread_path (docs/nghiep-vu/167-tam-chang-duong-banh.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -756,6 +757,16 @@ export const ownGames: OwnGame[] = [
         category: 'arcade',
         added: '2027-01-02',
     },
+    {
+        id: 'g9k-bread-path',
+        title: '8 Chặng Đường Bánh',
+        url: '/g/bread-path/index.html',
+        image: '/g/covers/bread-path.png',
+        description: 'Em bé xách giỏ bánh và cá đi qua tám chặng đường, từ Truyền Tin ở Na-da-rét, đêm Bê-lem Nhà Bánh, tới đường Em-mau lúc tảng sáng. Chạm màn hình đúng lúc tới gần người đang chờ để dừng lại chia bánh; tám chặng mở lần lượt, mỗi chặng một câu kể. Ai cũng chơi được.',
+        searchEn: 'Eight stages bread journey walking game.',
+        category: 'arcade',
+        added: '2027-01-02',
+    },
 ];
 
 const OWN_IDS: ReadonlySet<string> = new Set(ownGames.map((g) => g.id));
@@ -814,6 +825,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-science-match': ['MEMORY', 'LOGIC'],
     'g9k-glass-story': ['LOGIC', 'CREATIVITY'],
     'g9k-share-bread': ['REFLEX', 'LOGIC'],
+    'g9k-bread-path': ['REFLEX', 'LOGIC'],
     'g9k-earth-pin': ['MEMORY', 'LOGIC'],
     'g9k-bridge-builder': ['LOGIC', 'CREATIVITY'],
     'g9k-orbit-launch': ['LOGIC', 'MATH'],

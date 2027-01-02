@@ -7082,6 +7082,8 @@ const ko: Catalogue = {
         "신비로운 스테인드글라스 9장",
     "owngame.g9k-share-bread.title":
         "보리떡 다섯 개와 물고기 두 마리",
+    "owngame.g9k-bread-path.title":
+        "빵길의 여덟 단계",
     "ach.title":
         "업적",
     "ach.count":

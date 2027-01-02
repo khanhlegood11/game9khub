@@ -7082,6 +7082,8 @@ const ar: Catalogue = {
         "9 نوافذ زجاجية عجيبة",
     "owngame.g9k-share-bread.title":
         "خمسة أرغفة وسمكتان",
+    "owngame.g9k-bread-path.title":
+        "ثماني مراحل من طريق الخبز",
     "ach.title":
         "الإنجازات",
     "ach.count":

@@ -90,6 +90,7 @@ export const OWN_GAME_PLAY: Readonly<Record<string, { controls: Control[] }>> = 
     'g9k-science-match': { controls: ['touch', 'mouse'] },
     'g9k-glass-story': { controls: ['touch', 'mouse'] },
     'g9k-share-bread': { controls: ['touch', 'mouse'] },
+    'g9k-bread-path': { controls: ['touch', 'mouse', 'space'] },
     'g9k-earth-pin': { controls: ['touch', 'mouse', 'arrows'] },
     'g9k-bridge-builder': { controls: ['touch', 'mouse', 'space'] },
     'g9k-orbit-launch': { controls: ['touch', 'mouse', 'arrows', 'space'] },
