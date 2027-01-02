@@ -1,4 +1,4 @@
-/** 8 Chặng Đường Bánh · bản lưu và điểm. Điểm chỉ từ việc dừng đúng chỗ chia bánh và cá; không có gì ở đây hỏi hay chấm hiểu biết. */
+/** 8 Chặng Đường Bánh Thánh · bản lưu và điểm. Điểm chỉ từ việc dừng đúng chỗ chia bánh và cá; không có gì ở đây hỏi hay chấm hiểu biết. */
 (function (root) {
     'use strict';
     var STAGES = 8, ZONE = 70, CAPB = 4, CAPF = 3;

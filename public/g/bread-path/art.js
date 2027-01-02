@@ -1,4 +1,4 @@
-/** 8 Chặng Đường Bánh · hình vẽ. Tự vẽ bằng SVG, cùng phong cách kính màu phẳng với hai game kể chuyện trước. */
+/** 8 Chặng Đường Bánh Thánh · hình vẽ. Tự vẽ bằng SVG, cùng phong cách kính màu phẳng với hai game kể chuyện trước. */
 (function (root) {
     'use strict';
     var SKIN = '#f0c39c', SKIN2 = '#d9a273', WHITE = '#fffaf0', GROUND = 390;

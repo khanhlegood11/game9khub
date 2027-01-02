@@ -7083,7 +7083,7 @@ const hi: Catalogue = {
     "owngame.g9k-share-bread.title":
         "पाँच रोटियाँ और दो मछलियाँ",
     "owngame.g9k-bread-path.title":
-        "रोटी के रास्ते के आठ चरण",
+        "पवित्र रोटी के रास्ते के आठ चरण",
     "ach.title":
         "उपलब्धियाँ",
     "ach.count":

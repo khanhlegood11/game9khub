@@ -1,10 +1,10 @@
-# 167 · 8 Chặng Đường Bánh: game hành trình qua tám chặng, bánh là sợi xuyên suốt
+# 167 · 8 Chặng Đường Bánh Thánh: game hành trình qua tám chặng, bánh là sợi xuyên suốt
 
 **Trạng thái (2/1/2027): đã làm xong bản đầu, chờ chủ dự án xem và quyết merge. Lời kể chờ Tiến sĩ kiểm định.**
 
 Chủ dự án, 2/1/2027: gửi video "Tóm Tắt Toàn Bộ Cuộc Đời Chúa Giêsu: Từ Bê-lem Đến Mộ Trống" và bảo làm game mới trọng tâm về 8 chặng, bánh là sợi xuyên suốt ("8 chặng Chúa là bánh"), đồng thời yêu cầu lên mạng tìm hiểu thể loại game phù hợp và chuyên sâu trước khi làm. Người soạn tìm hiểu rồi hỏi hướng, chủ dự án chọn bằng công cụ hỏi: thể loại **hành trình** (em bé mang giỏ đi qua tám chặng, chạm đúng lúc tới gần người chờ để dừng chia bánh), được gọi tên nhân vật/địa danh như hai game trước (ngoại lệ A6 thành ba game), và đi đủ 8 chặng của sách/video với bánh là sợi xuyên suốt. Luật A6 (file 02), file 01 và README quy tắc đã sửa cùng ngày theo quyết định đó.
 
-Tên game "8 Chặng Đường Bánh" do người soạn đặt, chủ dự án chưa duyệt. Người soạn đọc được mục lục video và sách đọc kèm "Tám chặng cuộc đời Chúa Giêsu" (9K Highlights), chưa xem trọn video. Game không dùng lời, hình hay bố cục của video: câu chuyện lấy từ bốn sách Tin Mừng, lời và hình tự làm.
+Tên game "8 Chặng Đường Bánh Thánh" do chủ dự án chốt ngày 2/1/2027 (bản đầu người soạn đặt "8 Chặng Đường Bánh"). Người soạn đọc được mục lục video và sách đọc kèm "Tám chặng cuộc đời Chúa Giêsu" (9K Highlights), chưa xem trọn video. Game không dùng lời, hình hay bố cục của video: câu chuyện lấy từ bốn sách Tin Mừng, lời và hình tự làm.
 
 ## 1. Cổng 1: vì sao làm game này
 
@@ -64,7 +64,7 @@ Cùng phong cách kính màu với hai game trước (chủ dự án đã duyệ
 
 ## 6. Còn mở
 
-1. Tên game "8 Chặng Đường Bánh" và nhóm "arcade" ở trang chủ: người soạn chọn, chờ chủ dự án duyệt.
+1. Nhóm "arcade" ở trang chủ: người soạn chọn, chờ chủ dự án duyệt. Tên game do chủ dự án chốt (xem đầu tài liệu).
 2. Kiểm định lời kể (Tiến sĩ), cùng đợt hai game trước.
 3. Luật tín ngưỡng, tôn giáo: chưa có ý kiến luật sư, như tài liệu 165, 166. Ngoại lệ A6 nay là ba game theo quyết định chủ dự án 2/1/2027 (file 02, file 01 đã sửa cùng ngày).
 4. Trang wiki và bài hướng dẫn cho game này chưa làm; làm khi chủ dự án yêu cầu, theo chuẩn hai game trước.

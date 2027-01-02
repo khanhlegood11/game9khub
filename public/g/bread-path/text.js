@@ -1,5 +1,5 @@
 /**
- * 8 Chặng Đường Bánh · lời kể, tên chặng, tiếng Việt và tiếng Anh. Kể theo các sách Tin Mừng bằng lời thường:
+ * 8 Chặng Đường Bánh Thánh · lời kể, tên chặng, tiếng Việt và tiếng Anh. Kể theo các sách Tin Mừng bằng lời thường:
  * không trích nguyên văn, không ghi chương câu (docs/quy-tac/02, A6). Lời do AI soạn, chờ người am hiểu đọc kiểm.
  */
 (function (root) {

@@ -7085,7 +7085,7 @@ const vi = {
     "owngame.g9k-share-bread.title":
         "Năm Chiếc Bánh Hai Con Cá",
     "owngame.g9k-bread-path.title":
-        "8 Chặng Đường Bánh",
+        "8 Chặng Đường Bánh Thánh",
     "ach.title":
         "Thành tựu",
     "ach.count":

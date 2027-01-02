@@ -25,7 +25,7 @@ interface GameVideoCardData {
  * An owner-chosen story video for one game, in the side column under "Game giáo dục" (and under
  * "Game giống thế này" on phones): 9 Ô Kính Nhiệm Màu with the summary video's nine tellings, one
  * tap per window, and Năm Chiếc Bánh Hai Con Cá with its single loaves segment (36:56), each from
- * the game's cover, and 8 Chặng Đường Bánh with the eight stages of the same summary video.
+ * the game's cover, and 8 Chặng Đường Bánh Thánh with the eight stages of the same summary video.
  * Nothing calls YouTube before a press (rule 02); the page may draw the card
  * twice (side column and phone column), so it carries no ids.
  */

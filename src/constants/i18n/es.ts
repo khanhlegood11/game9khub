@@ -7083,7 +7083,7 @@ const es: Catalogue = {
     "owngame.g9k-share-bread.title":
         "Cinco Panes y Dos Peces",
     "owngame.g9k-bread-path.title":
-        "Ocho etapas del camino del pan",
+        "Ocho etapas del camino del pan sagrado",
     "ach.title":
         "Logros",
     "ach.count":

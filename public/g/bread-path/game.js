@@ -1,4 +1,4 @@
-/** 8 Chặng Đường Bánh · màn hình và lượt chơi. Bản lưu và điểm ở core.js, hình ở art.js, lời kể ở text.js. */
+/** 8 Chặng Đường Bánh Thánh · màn hình và lượt chơi. Bản lưu và điểm ở core.js, hình ở art.js, lời kể ở text.js. */
 (function () {
     'use strict';
     var C = window.BreadPathCore, A = window.BreadPathArt, TEXT = window.BREAD_PATH_TEXT, T = window.T, NS = 'http://www.w3.org/2000/svg';
@@ -306,7 +306,7 @@
         $('vMount').textContent = '';
         paintMap();
         var all = kept.done >= C.STAGES && !kept.now;
-        show(T('8 Chặng Đường Bánh', '8 Stages of the Bread Road'), TEXT.intro[L],
+        show(T('8 Chặng Đường Bánh Thánh', '8 Stages of the Holy Bread Road'), TEXT.intro[L],
             all ? T('Bạn đã đi hết tám chặng. Tổng điểm: ', 'You walked all eight stages. Total score: ') + window.num(C.total(kept)) : kept.done || kept.now ? T('Chặng ', 'Stage ') + (stage + 1) + ' / ' + C.STAGES : '',
             kept.now ? T('Đi tiếp', 'Continue') : all ? T('Đi lại từ đầu', 'Walk again') : kept.done ? T('Chặng ' + (stage + 1) + ': ' + TEXT.name[stage][L], 'Stage ' + (stage + 1) + ': ' + TEXT.name[stage][L]) : T('Bắt đầu', 'Start'),
             function () { if (kept.now) startStage(kept.now.s, kept.now); else startStage(all ? 0 : stage); });
@@ -330,7 +330,7 @@
         if (e.code === 'Space' && inRound && card.hidden) { e.preventDefault(); serveAttempt(); }
     });
 
-    document.title = T('8 Chặng Đường Bánh', '8 Stages of the Bread Road');
+    document.title = T('8 Chặng Đường Bánh Thánh', '8 Stages of the Holy Bread Road');
     paintSound();
     $('vClose').textContent = T('Đóng', 'Close');
     renderChips();

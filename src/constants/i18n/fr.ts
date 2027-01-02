@@ -7083,7 +7083,7 @@ const fr: Catalogue = {
     "owngame.g9k-share-bread.title":
         "Cinq Pains et Deux Poissons",
     "owngame.g9k-bread-path.title":
-        "Huit étapes du chemin du pain",
+        "Huit étapes du chemin du pain saint",
     "ach.title":
         "Succès",
     "ach.count":

@@ -7083,7 +7083,7 @@ const ar: Catalogue = {
     "owngame.g9k-share-bread.title":
         "خمسة أرغفة وسمكتان",
     "owngame.g9k-bread-path.title":
-        "ثماني مراحل من طريق الخبز",
+        "ثماني مراحل من طريق الخبز المقدس",
     "ach.title":
         "الإنجازات",
     "ach.count":

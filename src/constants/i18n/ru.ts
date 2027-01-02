@@ -7083,7 +7083,7 @@ const ru: Catalogue = {
     "owngame.g9k-share-bread.title":
         "Пять хлебов и две рыбы",
     "owngame.g9k-bread-path.title":
-        "Восемь этапов хлебной дороги",
+        "Восемь этапов святого хлебного пути",
     "ach.title":
         "Достижения",
     "ach.count":

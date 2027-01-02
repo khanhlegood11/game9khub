@@ -759,7 +759,7 @@ export const ownGames: OwnGame[] = [
     },
     {
         id: 'g9k-bread-path',
-        title: '8 Chặng Đường Bánh',
+        title: '8 Chặng Đường Bánh Thánh',
         url: '/g/bread-path/index.html',
         image: '/g/covers/bread-path.png',
         description: 'Em bé xách giỏ bánh và cá đi qua tám chặng đường, từ Truyền Tin ở Na-da-rét, đêm Bê-lem Nhà Bánh, tới đường Em-mau lúc tảng sáng. Chạm màn hình đúng lúc tới gần người đang chờ để dừng lại chia bánh; tám chặng mở lần lượt, mỗi chặng một câu kể. Ai cũng chơi được.',

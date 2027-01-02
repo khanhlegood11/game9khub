@@ -7083,7 +7083,7 @@ const zh: Catalogue = {
     "owngame.g9k-share-bread.title":
         "五饼二鱼",
     "owngame.g9k-bread-path.title":
-        "面包之路八站",
+        "神圣面包之路八站",
     "ach.title":
         "成就",
     "ach.count":

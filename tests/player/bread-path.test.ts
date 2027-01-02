@@ -1,5 +1,5 @@
 /**
- * 8 Chặng Đường Bánh (docs/nghiep-vu/167-tam-chang-duong-banh.md): the third own game the owner allowed to tell
+ * 8 Chặng Đường Bánh Thánh (docs/nghiep-vu/167-tam-chang-duong-banh.md): the third own game the owner allowed to tell
  * this story (docs/quy-tac/02, A6, 2/1/2027 — the exception widened from two games the same day). What stays of
  * A6 is checked here: points come from stopping to share only, the story is told in plain words without chapter
  * and verse, and nothing asks or rewards belief.

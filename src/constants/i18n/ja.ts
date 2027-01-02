@@ -7083,7 +7083,7 @@ const ja: Catalogue = {
     "owngame.g9k-share-bread.title":
         "五つのパンと二匹の魚",
     "owngame.g9k-bread-path.title":
-        "パンの道8つのステージ",
+        "聖なるパンの道8つのステージ",
     "ach.title":
         "実績",
     "ach.count":
