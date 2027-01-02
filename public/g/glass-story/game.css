@@ -37,7 +37,7 @@ button:focus-visible{outline:3px solid #ffe27a;outline-offset:3px}
 #title{font-size:1.3rem;text-align:center;text-shadow:0 2px 0 #0005;flex:none}
 #stage{flex:1;min-height:0;width:100%;display:flex;justify-content:center;align-items:center}
 #stage .win{height:100%;width:auto;max-width:100%;aspect-ratio:328/428}
-#side{flex:none;width:100%;display:flex;flex-direction:column;align-items:center;gap:6px}
+#side{flex:none;width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:0;max-height:62dvh;overflow-y:auto}
 #tip{min-height:1.4em;text-align:center;font-weight:600;font-size:.95rem;color:#cfd3ff}
 #tray{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:8px;border-radius:20px;background:#ffffff14;border:2px solid #ffffff2b;touch-action:none}
 #tray button{height:clamp(64px,11vh,92px);width:100%;min-width:0;overflow:hidden;border:2px solid transparent;border-radius:14px;background:#0003;padding:6px;touch-action:none;display:grid;place-items:center}
@@ -68,28 +68,31 @@ button:focus-visible{outline:3px solid #ffe27a;outline-offset:3px}
   #play .bar{grid-column:1/-1}
   #title{grid-column:2;align-self:end}
   #stage{grid-column:1;grid-row:2/4;height:100%}
-  #side{grid-column:2;grid-row:3;align-self:start}
+  #side{grid-column:2;grid-row:3;align-self:start;min-height:0;max-height:100%;overflow-y:auto;padding-right:2px}
   #tray{grid-template-columns:repeat(2,minmax(0,1fr));max-width:240px}
   #home{max-width:980px}
   #gallery{grid-template-columns:repeat(9,1fr);grid-template-rows:minmax(0,1fr);flex:0 1 240px}
 }
 @media (prefers-reduced-motion:reduce){*,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}#fx{display:none}}
-/* video chín đoạn trong game (chủ dự án 2/1/2027): cột phải khi màn hình ngang đủ rộng, hẹp thì ẩn hẳn */
-#videos{display:none}
-#vTitle{font-size:1.05rem;text-align:center;text-shadow:0 2px 0 #0005;flex:none}
-#vFacade{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:radial-gradient(circle at 50% 35%,#3a3f8f,#191b45 70%);color:#fff;overflow:hidden}
+/* video chín đoạn trong game (chủ dự án 2/1/2027): luôn ngay dưới khay mảnh ghép ở mọi kích thước màn hình,
+   kể cả khi game nằm trong khung nhúng chưa mở to; khay hẹp thì danh sách đoạn cuộn ngang, cột phải màn ngang xếp lưới ba cột */
+#videos{display:flex;flex-direction:column;gap:6px;width:100%;flex:none}
+#vTitle{font-size:1rem;text-align:center;text-shadow:0 2px 0 #0005;flex:none;margin:0}
+#vFacade{position:relative;display:block;width:100%;height:58px;border:0;border-radius:12px;background:radial-gradient(circle at 50% 35%,#3a3f8f,#191b45 70%);color:#fff;overflow:hidden}
 #vFacade .play{position:absolute;inset:0;display:grid;place-items:center}
-#vFacade .disc{width:56px;height:56px;border-radius:50%;background:#000b;display:grid;place-items:center;font-size:1.4rem;padding-left:4px;box-shadow:0 6px 18px #0009}
-#vMount iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000;display:block}
+#vFacade .disc{width:42px;height:42px;border-radius:50%;background:#000b;display:grid;place-items:center;font-size:1.05rem;padding-left:4px;box-shadow:0 6px 18px #0009}
+#vMount{flex:none}
+#vMount iframe{width:min(100%,52dvh);margin-inline:auto;aspect-ratio:16/9;border:0;border-radius:14px;background:#000;display:block}
 #vClose{align-self:flex-end;flex:none}
-#vList{display:flex;flex-direction:column;gap:6px;overflow-y:auto;min-height:0}
-#vList button{min-height:44px;width:100%;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;border:2px solid #ffffff2b;border-radius:12px;background:#0003;padding:8px 12px;font-weight:700;text-align:left}
-#vList button .t{font-size:.85rem;color:#cfd3ff;font-variant-numeric:tabular-nums}
+#vList{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 4px;scroll-snap-type:x proximity;flex:none}
+#vList li{flex:none;scroll-snap-align:start}
+#vList button{min-height:48px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;border:2px solid #ffffff2b;border-radius:12px;background:#0003;padding:6px 10px;font-weight:700;font-size:.85rem;text-align:left;white-space:nowrap}
+#vList button .t{font-size:.75rem;color:#cfd3ff;font-variant-numeric:tabular-nums}
 #vList button.now{border-color:#ffd76a}
 #vList button.playing{background:#ffd76a33;border-color:#ffd76a}
-@media (min-aspect-ratio:1/1) and (min-width:1180px){
-  #play{max-width:1440px;grid-template-columns:minmax(0,1fr) 290px 304px;column-gap:20px}
-  #videos{display:flex;flex-direction:column;gap:8px;grid-column:3;grid-row:2/4;min-height:0}
+@media (min-aspect-ratio:1/1){
+  #vList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;padding:2px}
+  #vList button{white-space:normal;padding:6px 8px;font-size:.8rem}
 }
 /* dải video chín đoạn ở trang đầu (chủ dự án 2/1/2027): xem trước từng đoạn trước khi vào ghép */
 #vHome{display:none}

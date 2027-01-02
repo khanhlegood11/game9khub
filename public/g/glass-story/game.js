@@ -189,7 +189,7 @@
         showHome();
     };
 
-    /* ---------- video chín đoạn ở cột phải (chủ dự án 2/1/2027): bấm mới tải khung video, đúng luật video file 02 ---------- */
+    /* ---------- video chín đoạn ngay dưới khay mảnh ghép (chủ dự án 2/1/2027): bấm mới tải khung video, đúng luật video file 02 ---------- */
     var VID = 'fMBshA8CVyc', VSEG = [426, 630, 878, 1131, 1658, 2216, 3024, 3190, 3873], VTIMES = ['07:06', '10:30', '14:38', '18:51', '27:38', '36:56', '50:24', '53:10', '1:04:33'];
     var vNow = -1, vPlaying = -1, vBtns = [];
     function vFacade() {
