@@ -15,6 +15,8 @@
   <ol id="gallery"></ol>
   <section id="vHome">
     <h3 id="vHomeTitle"></h3>
+    <div id="vHomeMount"></div>
+    <button class="quiet" id="vHomeClose" type="button" hidden></button>
     <ol id="vHomeList"></ol>
   </section>
   <button class="cta" id="start" type="button"></button>
@@ -32,13 +34,13 @@
       <div id="vMount"></div>
       <button class="quiet" id="vClose" type="button" hidden></button>
       <ol id="vList"></ol>
+      <div id="vPager"><button id="vPrev" type="button">‹</button><span id="vPageNo"></span><button id="vNext" type="button">›</button></div>
     </aside>
     <section id="told" hidden><p class="from" id="from"></p><p class="story" id="story"></p><p class="points" id="points"></p><button class="cta" id="next" type="button"></button></section>
   </div>
 </main>
 <div id="ask" hidden role="dialog" aria-modal="true"><div class="card"><p id="askText"></p><button class="cta" id="askNo" type="button"></button><button class="quiet" id="askYes" type="button"></button></div></div>
 <div id="fx" aria-hidden="true"></div>
-<div id="vModal" hidden role="dialog" aria-modal="true"><div class="card"><p id="vModalTitle"></p><div id="vModalMount"></div><button class="quiet" id="vModalClose" type="button"></button></div></div>
 <script src="../g9k.js"></script>
 <script src="../shell.js"></script>
 <script src="core.js"></script>

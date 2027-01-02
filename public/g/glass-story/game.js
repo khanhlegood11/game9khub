@@ -145,7 +145,7 @@
     }
     function openWindow(i, resume) {
         at = i; scene = SCENES[i]; placed = {}; picked = null; drag = null; idle = 0; seconds = resume ? resume.t : 0;
-        vNow = i; vPaint();
+        vNow = i; vPage = Math.floor(i / 3); vPaint();
         if (resume) resume.p.forEach(function (id) { if (pieceOf(id)) placed[id] = true; });
         home.hidden = true; play.hidden = false; told.hidden = true; tray.hidden = false; tip.hidden = false;
         $('title').textContent = (i + 1) + ' · ' + TEXT[i][VI ? 0 : 1];
@@ -191,7 +191,7 @@
 
     /* ---------- video chín đoạn ngay dưới khay mảnh ghép (chủ dự án 2/1/2027): bấm mới tải khung video, đúng luật video file 02 ---------- */
     var VID = 'fMBshA8CVyc', VSEG = [426, 630, 878, 1131, 1658, 2216, 3024, 3190, 3873], VTIMES = ['07:06', '10:30', '14:38', '18:51', '27:38', '36:56', '50:24', '53:10', '1:04:33'];
-    var vNow = -1, vPlaying = -1, vBtns = [];
+    var vNow = -1, vPlaying = -1, vBtns = [], vPage = 0;
     function vFacade() {
         $('vMount').innerHTML = '<button type="button" id="vFacade" aria-label="' + T('Xem video', 'Watch the video') + '"><span class="play" aria-hidden="true"><span class="disc">▶</span></span></button>';
         $('vFacade').onclick = function () { vLoad(vNow >= 0 ? vNow : -2); };
@@ -217,8 +217,12 @@
         vBtns.forEach(function (b, n) {
             b.classList.toggle('now', n === vNow);
             b.classList.toggle('playing', n === vPlaying);
+            b.classList.toggle('off', Math.floor(n / 3) !== vPage);
             if (n === vPlaying) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
         });
+        $('vPageNo').textContent = (vPage + 1) + ' / 3';
+        $('vPrev').disabled = vPage === 0;
+        $('vNext').disabled = vPage === 2;
     }
     function vBuild() {
         $('vTitle').textContent = T('Nghe kể chuyện chín ô kính', 'Hear the nine windows told');
@@ -234,47 +238,65 @@
             b.onclick = function () { vLoad(n); };
             li.appendChild(b); list.appendChild(li); vBtns.push(b);
         });
+        $('vPrev').setAttribute('aria-label', T('Trang đoạn trước', 'Previous segments'));
+        $('vNext').setAttribute('aria-label', T('Trang đoạn sau', 'Next segments'));
+        $('vPrev').onclick = function () { if (vPage > 0) { vPage--; vPaint(); } };
+        $('vNext').onclick = function () { if (vPage < 2) { vPage++; vPaint(); } };
         vFacade();
+        vPaint();
     }
-    var vFrom = null;
-    function vOpenHome(n, from) {
-        vFrom = from;
-        $('vModalTitle').textContent = (n + 1) + ' · ' + TEXT[n][VI ? 0 : 1] + ' · ' + VTIMES[n];
+    /* video ở trang đầu mở ngay trong màn hình đầu (chủ dự án 2/1/2027), không hộp popup */
+    var vHomePlaying = -1, vHomeBtns = [];
+    function vHomeNext() { return kept.now ? kept.now.i : Math.min(kept.done, TEXT.length - 1); }
+    function vHomeFacade() {
+        $('vHomeMount').innerHTML = '<button type="button" id="vHomeFacade" aria-label="' + T('Xem video', 'Watch the video') + '"><span class="disc">▶</span></button>';
+        $('vHomeFacade').onclick = function () { vHomeLoad(vHomePlaying >= 0 ? vHomePlaying : vHomeNext()); };
+    }
+    function vHomePaint() {
+        vHomeBtns.forEach(function (b, n) {
+            b.classList.toggle('playing', n === vHomePlaying);
+            if (n === vHomePlaying) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+        });
+    }
+    function vHomeLoad(n) {
+        vHomePlaying = n;
         var f = document.createElement('iframe');
         f.src = 'https://www.youtube-nocookie.com/embed/' + VID + '?autoplay=1&playsinline=1&rel=0&start=' + VSEG[n];
         f.title = T('Video chín ô kính', 'Nine windows video');
         f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
         f.allowFullscreen = true;
         f.referrerPolicy = 'strict-origin-when-cross-origin';
-        var m = $('vModalMount'); m.textContent = ''; m.appendChild(f);
-        $('vModal').hidden = false;
-        $('vModalClose').focus();
+        var m = $('vHomeMount'); m.textContent = ''; m.appendChild(f);
+        $('vHomeClose').hidden = false;
+        $('home').classList.add('playing');
+        vHomePaint();
     }
-    function vCloseHome() {
-        $('vModalMount').textContent = '';
-        $('vModal').hidden = true;
-        if (vFrom) vFrom.focus();
+    function vHomeStop() {
+        if (vHomePlaying === -1) { vHomeFacade(); return; }
+        vHomePlaying = -1; $('home').classList.remove('playing'); vHomeFacade(); $('vHomeClose').hidden = true; vHomePaint();
     }
     function vBuildHome() {
         $('vHomeTitle').textContent = T('Nghe kể chuyện chín ô kính', 'Hear the nine windows told');
-        $('vModalClose').textContent = T('Đóng', 'Close');
-        $('vModalClose').onclick = vCloseHome;
+        $('vHomeClose').textContent = T('Đóng', 'Close');
+        $('vHomeClose').onclick = vHomeStop;
         var list = $('vHomeList'); list.textContent = '';
         TEXT.forEach(function (row, n) {
             var li = document.createElement('li');
             var b = document.createElement('button');
             b.type = 'button';
             b.className = 'vseg';
-            b.innerHTML = '<span class="vthumb" aria-hidden="true"><span class="disc">▶</span></span><span class="vname">' + (n + 1) + ' · ' + row[VI ? 0 : 1] + '</span><span class="vtime">' + VTIMES[n] + '</span>';
+            b.innerHTML = '<span class="vname">' + (n + 1) + ' · ' + row[VI ? 0 : 1] + '</span><span class="vtime">' + VTIMES[n] + '</span>';
             b.setAttribute('aria-label', T('Xem đoạn ', 'Watch segment ') + (n + 1) + ' · ' + row[VI ? 0 : 1]);
-            b.onclick = function () { vOpenHome(n, b); };
-            li.appendChild(b); list.appendChild(li);
+            b.onclick = function () { vHomeLoad(n); };
+            li.appendChild(b); list.appendChild(li); vHomeBtns.push(b);
         });
+        vHomeFacade();
     }
 
     /* ---------- chín ô kính ---------- */
     function showHome() {
         vStop();
+        vHomeStop();
         play.hidden = true; home.hidden = false; gallery.textContent = '';
         var all = kept.done >= SCENES.length;
         SCENES.forEach(function (sc, i) {
