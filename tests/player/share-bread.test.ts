@@ -88,6 +88,8 @@ test('the loaves video: one tap in the game loads the segment at 36:56, and noth
     assert.match(js, /youtube-nocookie\.com\/embed\//);
     assert.match(js, /VSTART = 2216/);
     assert.match(js, /function startWave\(w, resume\) \{\s*vStop\(\);/, 'starting a round stops the preview at once');
+    assert.doesNotMatch(js, /vOpenedAt/, 'the preview no longer pauses the round (owner bug report 2027-01-02)');
+    assert.doesNotMatch(js, /g\.at \+= dt/, 'waiting times are not shifted around the preview');
     assert.doesNotMatch(css, /#vModal/, 'no popup styles');
     assert.match(css, /#videos\{display:flex/, 'the preview strip shows at every size');
 });

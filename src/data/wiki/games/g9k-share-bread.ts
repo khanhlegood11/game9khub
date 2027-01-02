@@ -30,7 +30,7 @@ Bong bóng hiện rõ nhóm xin bánh, xin cá, hay cả hai. Nhóm xin cả hai
 
 Hết đợt mười, game mời thu phần còn thừa với lời nhắc “Hãy thu những miếng còn thừa cho khỏi phí”: mười hai miếng bánh hiện trên cỏ, chạm từng miếng để thu vào giỏ, game đếm theo kiểu “x / 12”. Thu đủ, thẻ cuối hiện câu kết, tổng điểm và nút “Xong” để quay về trang đầu.
 
-Ngay dưới hai giỏ có khu nghe kể “Nghe kể đoạn năm chiếc bánh”: bấm nút phát là video mở ngay tại chỗ, đúng đoạn kể của câu chuyện này. Đang chia dở mà mở video thì đợt chờ tạm dừng và thời gian xem không tính vào điểm sớm; bắt đầu chia đợt mới hoặc mở thẻ kể là video dừng ngay.
+Ngay dưới hai giỏ có khu nghe kể “Nghe kể đoạn năm chiếc bánh”: bấm nút phát là video mở ngay tại chỗ, đúng đoạn kể của câu chuyện này. Đang chia dở mở video xem thì đợt chia vẫn chạy tiếp ngay phía trên: các nhóm vẫn hiện bong bóng xin bánh cá như thường, chỉ có phần điểm đưa sớm trừ dần theo thời gian chờ của từng nhóm (điểm gốc 50 của mỗi nhóm vẫn nguyên). Bắt đầu chia đợt mới hoặc mở thẻ kể là video dừng ngay.
 
 Điểm của một nhóm là 50 cho việc được ăn trọn món mình xin, cộng tối đa 50 điểm đưa sớm; phần sớm giảm dần trong 6 giây đầu kể từ lúc bong bóng hiện — đưa ngay được trọn 100 điểm, chậm hơn 6 giây vẫn còn nguyên 50 điểm. Một đợt tối đa 1.000 điểm; tổng điểm cao nhất mười đợt tối đa 10.000. Tiến trình tự lưu trên máy: số đợt đã xong, điểm cao nhất từng đợt và đợt đang chia dở; tắt đi mở lại bấm “Chia tiếp” là chơi tiếp đúng chỗ cũ. Nút loa ở góc trên tắt mở tiếng chuông nhẹ khi đưa món và khi xong một đợt.
 
@@ -89,7 +89,7 @@ Game không giải thích điều này bằng lời. Giỏ dưới màn hình l�
 - **Nhóm xin cả hai xử lý món đang cầm trước.** Bong bóng sẽ còn lại món kia; đưa nốt ngay sau đó, nhóm ăn no và tính trọn 50 điểm phần đầu.
 - **Đưa sớm giữ trọn điểm.** Phần thưởng sớm chỉ còn đầy trong 6 giây đầu sau khi bong bóng hiện; đưa chậm hơn vẫn còn 50 điểm gốc nên không có gì đáng sợ.
 - **Sai món không mất gì.** Nhóm chỉ lắc đầu và nhắc đổi giỏ; cứ thử thoải mái, không trừ điểm và không ai bị bỏ đói.
-- **Nghe video giữa đợt không thiệt điểm.** Mở đoạn kể dưới hai giỏ là đợt chờ tạm dừng, thời gian xem không tính vào phần điểm sớm.
+- **Xem video giữa đợt, đồi vẫn chia tiếp.** Mở đoạn kể dưới hai giỏ thì các nhóm vẫn lần lượt hiện bong bóng xin bánh cá; chỉ phần điểm đưa sớm trừ dần theo thời gian chờ, mỗi nhóm vẫn giữ trọn 50 điểm gốc.
 
 ## Câu hỏi thường gặp
 
@@ -137,7 +137,7 @@ Serve a group rightly and the hint line under the hill says how many groups rema
 
 After round ten, the game invites you to gather what is left, with the reminder “Now gather what is left over, so nothing is wasted”: twelve pieces on the grass, tap each one into the basket while the game counts “x / 12”. Gather all twelve and the last card shows the closing telling, your total score, and a “Done” button back to the home screen.
 
-Right under the two baskets sits a listening strip, “Hear the five loaves told”: press play and the video opens in place, right at this story's stretch of the telling. Open it mid-round and the waiting round pauses, with viewing time kept out of the early-serving bonus; starting a new round or showing a telling card stops it at once.
+Right under the two baskets sits a listening strip, “Hear the five loaves told”: press play and the video opens in place, right at this story's stretch of the telling. Open it mid-round and the sharing round keeps running right above: groups keep raising their bread and fish bubbles as usual, only the early-serving bonus drains with each group's waiting time (the base 50 per group stays whole). Starting a new round or showing a telling card stops it at once.
 
 A group scores 50 points for eating everything it asked for, plus up to 50 early-serving points; the early part drains away over the first 6 seconds after the bubble appears — serve at once for the full 100, and slower than 6 seconds still keeps the base 50. A round scores at most 1,000 points, and the best ten rounds add up to at most 10,000. Progress saves on your device: rounds finished, the best score of each round, and the round in progress; close the game and press “Continue” to pick up at the same spot. The speaker button in the top corner switches the soft chime on and off.
 
@@ -196,7 +196,7 @@ The game never explains this in words. The baskets at the bottom always show fiv
 - **For groups asking for both, serve what you hold first.** The bubble keeps the other item; serve it right after and the group eats in full for the base 50.
 - **Early serving keeps the bonus.** The early points stay full only for the first 6 seconds after a bubble appears; slower still keeps the base 50, so there is nothing to fear.
 - **A wrong item costs nothing.** The group only shakes its head and prompts you to swap baskets; guess freely, no points are lost and nobody goes hungry.
-- **Watching mid-round costs no points.** Opening the telling under the baskets pauses the waiting round, and viewing time stays out of the early-serving bonus.
+- **Watch mid-round, the hill keeps sharing.** Opening the telling under the baskets lets groups keep raising their bubbles; only the early-serving bonus drains with waiting time, and every group keeps its full base 50.
 
 ## Common questions
 

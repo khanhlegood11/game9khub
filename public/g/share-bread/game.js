@@ -27,8 +27,9 @@
     $('sound').onclick = function () { muted = !muted; try { localStorage.setItem('bread-muted', muted ? '1' : '0'); } catch (e) { /* bỏ qua */ } paintSound(); };
 
     /* ---------- video đoạn năm chiếc bánh ngay dưới hai giỏ (chủ dự án 2/1/2027): khung ngoài chỉ tải sau khi bấm
-       nút phát, mở ngay tại chỗ không hộp phủ; đang chia dở thì tạm dừng đợt chờ và không tính thời gian này vào điểm sớm */
-    var VID = 'fMBshA8CVyc', VSTART = 2216, vOpenedAt = 0, vPlaying = false;
+       nút phát, mở ngay tại chỗ không hộp phủ; đợt chia vẫn chạy tiếp khi xem (chủ dự án báo lỗi 2/1/2027:
+       tạm dừng nhịp hiện nhóm lúc mở video làm đợt đứng luôn khi đưa hết nhóm đang chờ) */
+    var VID = 'fMBshA8CVyc', VSTART = 2216, vPlaying = false;
     function vFacade() {
         $('vMount').innerHTML = '<button type="button" id="vFacade" aria-label="' + T('Xem video', 'Watch the video') + '"><span class="disc">▶</span></button>';
         $('vFacade').onclick = vLoad;
@@ -44,18 +45,12 @@
         f.referrerPolicy = 'strict-origin-when-cross-origin';
         var m = $('vMount'); m.textContent = ''; m.appendChild(f);
         $('vClose').hidden = false;
-        if (inRound) { clearInterval(spawner); vOpenedAt = performance.now(); }
     }
     function vStop() {
         if (!vPlaying) return;
         vPlaying = false;
         vFacade();
         $('vClose').hidden = true;
-        if (inRound && vOpenedAt) {
-            var dt = performance.now() - vOpenedAt; vOpenedAt = 0;
-            groups.forEach(function (g) { if (g.want) g.at += dt; });
-            spawner = setInterval(spawn, C.pace(wave).every);
-        }
     }
     $('vClose').onclick = vStop;
 
