@@ -89,10 +89,15 @@ test('the nine-segment video in the game: owner asked 2/1/2027, loaded only on a
     assert.deepEqual(seg, [426, 630, 878, 1131, 1658, 2216, 3024, 3190, 3873]);
     // Owner, 2/1/2027 (revised): the panel is always in the game, directly under the piece tray, at any size.
     assert.match(css, /#videos\{display:flex/, 'the panel shows at every size, even in an unmaximised frame');
+    // Owner, 2/1/2027 (revised): segments page three at a time instead of scrolling inside the game.
+    assert.match(html, /id="vPager"/);
+    assert.match(js, /\$\('vPrev'\)\.onclick/);
+    assert.match(css, /#vList button\.off\{display:none\}/, 'one page of three segments, no scrollbar');
     assert.ok(html.indexOf('id="tray"') < html.indexOf('id="videos"') && html.indexOf('id="videos"') < html.indexOf('id="told"'), 'directly under the tray, above the story card');
     // Owner, 2/1/2027: the same nine segments as previews under the windows on the home screen.
     assert.match(html, /id="vHome"/);
-    assert.match(html, /id="vModal"/);
-    assert.match(css, /#vHome\{display:none\}/, 'the home strip shows only where the layout has room');
+    assert.match(html, /id="vHomeMount"/);
+    assert.doesNotMatch(html, /vModal/, 'no popup preview on the home screen: the video opens inline');
+    assert.doesNotMatch(css, /#vHome\{display:none\}/, 'the home previews show at every size, even unmaximised');
     assert.match(js, /vBuildHome/);
 });
