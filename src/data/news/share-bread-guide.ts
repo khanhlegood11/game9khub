@@ -45,7 +45,7 @@ const article: NewsArticle = {
             'Đang cầm bánh thì đưa liên tiếp cho các nhóm xin bánh gần nhau, hết nhóm bánh mới đổi sang giỏ cá. Cách này đỡ phải qua lại hai giỏ liên tục.',
             'Nhóm xin cả hai món: đưa món đang cầm trước, bong bóng sẽ còn lại món kia, đưa nốt ngay sau đó để nhóm ăn trọn và tính đủ 50 điểm của nhóm.',
             'Phần thưởng đưa sớm còn trọn trong 6 giây đầu kể từ lúc bong bóng hiện, sau đó giảm dần; đưa chậm hơn 6 giây vẫn giữ nguyên 50 điểm gốc. Một đợt tối đa 1.000 điểm, đợt đầu toàn bánh nên dễ tập đưa sớm.',
-            'Đưa sai món không mất gì ngoài một cái lắc đầu và lời nhắc đổi giỏ. Đọc câu kể ngắn dưới dòng “Theo sách Tin Mừng” sau mỗi đợt; ngay dưới hai giỏ còn có khu nghe kể đoạn năm chiếc bánh, đang chia dở mở video thì đợt chờ tạm dừng và thời gian xem không tính vào điểm sớm.',
+            'Đưa sai món không mất gì ngoài một cái lắc đầu và lời nhắc đổi giỏ. Đọc câu kể ngắn dưới dòng “Theo sách Tin Mừng” sau mỗi đợt; ngay dưới hai giỏ còn có khu nghe kể đoạn năm chiếc bánh; đang chia dở mở video xem thì các nhóm vẫn hiện bong bóng xin bánh cá tiếp, chỉ phần điểm đưa sớm trừ dần theo thời gian chờ.',
         ],
         facts: [
             'Game đếm mười đợt, mỗi đợt mười nhóm, mỗi nhóm 50 người nên đủ mười đợt là 5.000 người. Sách kể hôm ấy có khoảng năm nghìn người đàn ông, chưa kể phụ nữ và trẻ em, ngồi thành từng nhóm một trăm, năm mươi; trong hình mỗi chỗ ngồi vẽ ba người cho gọn khung đồi.',
@@ -83,7 +83,7 @@ const article: NewsArticle = {
             'While holding bread, serve every nearby bread group in a row before switching to the fish basket. This keeps your hand from travelling back and forth between the two baskets.',
             'For a group asking for both items, serve what you hold first; the bubble will keep the other item, so serve it right after and the group eats in full for its 50 points.',
             'The early-serving bonus stays full for the first 6 seconds after a bubble appears, then drains away; slower than 6 seconds still keeps the base 50 points. A round scores at most 1,000 points, and the all-bread first round is a fine place to practise serving early.',
-            'A wrong item costs nothing but a head shake and a prompt to swap baskets. Read the short telling under “As the Gospels tell” after each round; right under the two baskets sits a listening strip for the five loaves telling, and opening the video mid-round pauses the waiting round with viewing time kept out of the early bonus.',
+            'A wrong item costs nothing but a head shake and a prompt to swap baskets. Read the short telling under “As the Gospels tell” after each round; right under the two baskets sits a listening strip for the five loaves telling; opening the video mid-round lets the groups keep raising their bubbles, with only the early bonus draining as they wait.',
         ],
         facts: [
             'The game counts ten rounds of ten groups of 50 people, making 5,000 people after all ten rounds. The Gospels tell of about five thousand men that day, besides women and children, seated in groups of a hundred and fifty; the picture draws three figures per seat to keep the hill tidy.',
